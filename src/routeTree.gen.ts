@@ -17,6 +17,7 @@ import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermosRouteImport } from './routes/termos'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAssinaturaRouteImport } from './routes/_authenticated/assinatura'
 import { Route as AuthenticatedBibliotecaRouteImport } from './routes/_authenticated/biblioteca'
 import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authenticated/configuracoes'
@@ -24,10 +25,12 @@ import { Route as AuthenticatedEvolucaoRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedFavoritosRouteImport } from './routes/_authenticated/favoritos'
 import { Route as AuthenticatedFilhosRouteImport } from './routes/_authenticated/filhos'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAtividadesSlugRouteImport } from './routes/_authenticated/atividades.$slug'
 import { Route as AuthenticatedBrincarSlugRouteImport } from './routes/_authenticated/brincar.$slug'
 import { Route as AuthenticatedJornadaIndexRouteImport } from './routes/_authenticated/jornada.index'
 import { Route as AuthenticatedJornadaNumeroRouteImport } from './routes/_authenticated/jornada.$numero'
+import { Route as AuthenticatedAdminAtividadesIndexRouteImport } from './routes/_authenticated/admin.atividades.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -68,6 +71,11 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAssinaturaRoute = AuthenticatedAssinaturaRouteImport.update({
   id: '/assinatura',
   path: '/assinatura',
@@ -104,6 +112,11 @@ const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   path: '/painel',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAtividadesSlugRoute =
   AuthenticatedAtividadesSlugRouteImport.update({
     id: '/atividades/$slug',
@@ -128,6 +141,12 @@ const AuthenticatedJornadaNumeroRoute =
     path: '/jornada/$numero',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminAtividadesIndexRoute =
+  AuthenticatedAdminAtividadesIndexRouteImport.update({
+    id: '/atividades/',
+    path: '/atividades/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -137,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/termos': typeof TermosRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/assinatura': typeof AuthenticatedAssinaturaRoute
   '/biblioteca': typeof AuthenticatedBibliotecaRoute
   '/configuracoes': typeof AuthenticatedConfiguracoesRoute
@@ -147,7 +167,9 @@ export interface FileRoutesByFullPath {
   '/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/jornada/': typeof AuthenticatedJornadaIndexRoute
+  '/admin/atividades/': typeof AuthenticatedAdminAtividadesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -167,7 +189,9 @@ export interface FileRoutesByTo {
   '/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/jornada': typeof AuthenticatedJornadaIndexRoute
+  '/admin/atividades': typeof AuthenticatedAdminAtividadesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -179,6 +203,7 @@ export interface FileRoutesById {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/termos': typeof TermosRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/assinatura': typeof AuthenticatedAssinaturaRoute
   '/_authenticated/biblioteca': typeof AuthenticatedBibliotecaRoute
   '/_authenticated/configuracoes': typeof AuthenticatedConfiguracoesRoute
@@ -189,7 +214,9 @@ export interface FileRoutesById {
   '/_authenticated/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/_authenticated/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/_authenticated/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/jornada/': typeof AuthenticatedJornadaIndexRoute
+  '/_authenticated/admin/atividades/': typeof AuthenticatedAdminAtividadesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,6 +228,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/termos'
+    | '/admin'
     | '/assinatura'
     | '/biblioteca'
     | '/configuracoes'
@@ -211,7 +239,9 @@ export interface FileRouteTypes {
     | '/atividades/$slug'
     | '/brincar/$slug'
     | '/jornada/$numero'
+    | '/admin/'
     | '/jornada/'
+    | '/admin/atividades/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -231,7 +261,9 @@ export interface FileRouteTypes {
     | '/atividades/$slug'
     | '/brincar/$slug'
     | '/jornada/$numero'
+    | '/admin'
     | '/jornada'
+    | '/admin/atividades'
   id:
     | '__root__'
     | '/'
@@ -242,6 +274,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/termos'
+    | '/_authenticated/admin'
     | '/_authenticated/assinatura'
     | '/_authenticated/biblioteca'
     | '/_authenticated/configuracoes'
@@ -252,7 +285,9 @@ export interface FileRouteTypes {
     | '/_authenticated/atividades/$slug'
     | '/_authenticated/brincar/$slug'
     | '/_authenticated/jornada/$numero'
+    | '/_authenticated/admin/'
     | '/_authenticated/jornada/'
+    | '/_authenticated/admin/atividades/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -324,6 +359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/assinatura': {
       id: '/_authenticated/assinatura'
       path: '/assinatura'
@@ -373,6 +415,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPainelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/atividades/$slug': {
       id: '/_authenticated/atividades/$slug'
       path: '/atividades/$slug'
@@ -401,10 +450,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedJornadaNumeroRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/atividades/': {
+      id: '/_authenticated/admin/atividades/'
+      path: '/atividades'
+      fullPath: '/admin/atividades/'
+      preLoaderRoute: typeof AuthenticatedAdminAtividadesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminAtividadesIndexRoute: typeof AuthenticatedAdminAtividadesIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminAtividadesIndexRoute:
+    AuthenticatedAdminAtividadesIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedAssinaturaRoute: typeof AuthenticatedAssinaturaRoute
   AuthenticatedBibliotecaRoute: typeof AuthenticatedBibliotecaRoute
   AuthenticatedConfiguracoesRoute: typeof AuthenticatedConfiguracoesRoute
@@ -419,6 +490,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedAssinaturaRoute: AuthenticatedAssinaturaRoute,
   AuthenticatedBibliotecaRoute: AuthenticatedBibliotecaRoute,
   AuthenticatedConfiguracoesRoute: AuthenticatedConfiguracoesRoute,
