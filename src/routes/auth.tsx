@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import "@lovable.dev/cloud-auth-js/styles.css";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Logo } from "@/components/logo";
@@ -83,7 +82,7 @@ function AuthPage() {
     }
   }
 
-  async function social(provider: "google" | "lovable") {
+  async function social(provider: "google" | "apple") {
     const res = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
     if (res.error) { toast.error("Não foi possível entrar agora."); return; }
     if (res.redirected) return;
@@ -125,7 +124,7 @@ function AuthPage() {
             {mode !== "recuperar" && (
               <div className="mt-4 space-y-2">
                 <Button variant="outline" className="w-full rounded-full" onClick={() => social("google")}>Continuar com Google</Button>
-                <button type="button" className="lovable-auth-button w-full" onClick={() => social("lovable")}>Continue with Lovable</button>
+                <Button variant="outline" className="w-full rounded-full" onClick={() => social("apple")}>Continuar com Apple</Button>
               </div>
             )}
           </>
