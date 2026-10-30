@@ -114,17 +114,17 @@ function Page() {
         </div>
         <div className="space-y-1.5"><Label htmlFor="slug">Endereço (slug)</Label><Input id="slug" value={f.slug} onChange={set("slug")} placeholder={slugify(f.title)} /></div>
         <div className="space-y-1.5"><Label htmlFor="stage">Etapa de desenvolvimento sugerida</Label><Input id="stage" value={f.recommended_development_stage} onChange={set("recommended_development_stage")} /></div>
-        <div className="md:col-span-2"><T k="description" label="Descrição" /></div>
-        <div className="md:col-span-2"><T k="objectives" label="Objetivo cognitivo" rows={2} /></div>
-        <T k="materials" label="Materiais" rows={5} hint="Um por linha" />
-        <T k="instructions" label="Passo a passo" rows={5} hint="Um passo por linha" />
-        <div className="md:col-span-2"><T k="preparation" label="Preparação" rows={2} /></div>
-        <T k="text_example" label="Exemplo textual" />
-        <T k="pedagogical_notes" label="Orientações pedagógicas" />
-        <T k="practical_tips" label="Dicas práticas" hint="Uma por linha" />
-        <T k="safety_notes" label="Cuidados de segurança" />
-        <T k="simplified_variant" label="Versão simplificada" />
-        <T k="extra_challenge" label="Desafio extra" />
+        <div className="md:col-span-2">{T({ k: "description", label: "Descrição" })}</div>
+        <div className="md:col-span-2">{T({ k: "objectives", label: "Objetivo cognitivo", rows: 2 })}</div>
+        {T({ k: "materials", label: "Materiais", rows: 5, hint: "Um por linha" })}
+        {T({ k: "instructions", label: "Passo a passo", rows: 5, hint: "Um passo por linha" })}
+        <div className="md:col-span-2">{T({ k: "preparation", label: "Preparação", rows: 2 })}</div>
+        {T({ k: "text_example", label: "Exemplo textual" })}
+        {T({ k: "pedagogical_notes", label: "Orientações pedagógicas" })}
+        {T({ k: "practical_tips", label: "Dicas práticas", hint: "Uma por linha" })}
+        {T({ k: "safety_notes", label: "Cuidados de segurança" })}
+        {T({ k: "simplified_variant", label: "Versão simplificada" })}
+        {T({ k: "extra_challenge", label: "Desafio extra" })}
         <fieldset className="md:col-span-2">
           <legend className="mb-2 text-sm font-semibold">Habilidades</legend>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">

@@ -26,11 +26,14 @@ import { Route as AuthenticatedFavoritosRouteImport } from './routes/_authentica
 import { Route as AuthenticatedFilhosRouteImport } from './routes/_authenticated/filhos'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminConteudoRouteImport } from './routes/_authenticated/admin.conteudo'
+import { Route as AuthenticatedAdminNiveisRouteImport } from './routes/_authenticated/admin.niveis'
 import { Route as AuthenticatedAtividadesSlugRouteImport } from './routes/_authenticated/atividades.$slug'
 import { Route as AuthenticatedBrincarSlugRouteImport } from './routes/_authenticated/brincar.$slug'
 import { Route as AuthenticatedJornadaIndexRouteImport } from './routes/_authenticated/jornada.index'
 import { Route as AuthenticatedJornadaNumeroRouteImport } from './routes/_authenticated/jornada.$numero'
 import { Route as AuthenticatedAdminAtividadesIndexRouteImport } from './routes/_authenticated/admin.atividades.index'
+import { Route as AuthenticatedAdminAtividadesIdRouteImport } from './routes/_authenticated/admin.atividades.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -117,6 +120,18 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminConteudoRoute =
+  AuthenticatedAdminConteudoRouteImport.update({
+    id: '/conteudo',
+    path: '/conteudo',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminNiveisRoute =
+  AuthenticatedAdminNiveisRouteImport.update({
+    id: '/niveis',
+    path: '/niveis',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAtividadesSlugRoute =
   AuthenticatedAtividadesSlugRouteImport.update({
     id: '/atividades/$slug',
@@ -147,6 +162,12 @@ const AuthenticatedAdminAtividadesIndexRoute =
     path: '/atividades/',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminAtividadesIdRoute =
+  AuthenticatedAdminAtividadesIdRouteImport.update({
+    id: '/atividades/$id',
+    path: '/atividades/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -164,11 +185,14 @@ export interface FileRoutesByFullPath {
   '/favoritos': typeof AuthenticatedFavoritosRoute
   '/filhos': typeof AuthenticatedFilhosRoute
   '/painel': typeof AuthenticatedPainelRoute
+  '/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/admin/niveis': typeof AuthenticatedAdminNiveisRoute
   '/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/jornada/': typeof AuthenticatedJornadaIndexRoute
+  '/admin/atividades/$id': typeof AuthenticatedAdminAtividadesIdRoute
   '/admin/atividades/': typeof AuthenticatedAdminAtividadesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -186,11 +210,14 @@ export interface FileRoutesByTo {
   '/favoritos': typeof AuthenticatedFavoritosRoute
   '/filhos': typeof AuthenticatedFilhosRoute
   '/painel': typeof AuthenticatedPainelRoute
+  '/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/admin/niveis': typeof AuthenticatedAdminNiveisRoute
   '/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/jornada': typeof AuthenticatedJornadaIndexRoute
+  '/admin/atividades/$id': typeof AuthenticatedAdminAtividadesIdRoute
   '/admin/atividades': typeof AuthenticatedAdminAtividadesIndexRoute
 }
 export interface FileRoutesById {
@@ -211,11 +238,14 @@ export interface FileRoutesById {
   '/_authenticated/favoritos': typeof AuthenticatedFavoritosRoute
   '/_authenticated/filhos': typeof AuthenticatedFilhosRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
+  '/_authenticated/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/_authenticated/admin/niveis': typeof AuthenticatedAdminNiveisRoute
   '/_authenticated/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/_authenticated/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/_authenticated/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/jornada/': typeof AuthenticatedJornadaIndexRoute
+  '/_authenticated/admin/atividades/$id': typeof AuthenticatedAdminAtividadesIdRoute
   '/_authenticated/admin/atividades/': typeof AuthenticatedAdminAtividadesIndexRoute
 }
 export interface FileRouteTypes {
@@ -236,11 +266,14 @@ export interface FileRouteTypes {
     | '/favoritos'
     | '/filhos'
     | '/painel'
+    | '/admin/conteudo'
+    | '/admin/niveis'
     | '/atividades/$slug'
     | '/brincar/$slug'
     | '/jornada/$numero'
     | '/admin/'
     | '/jornada/'
+    | '/admin/atividades/$id'
     | '/admin/atividades/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -258,11 +291,14 @@ export interface FileRouteTypes {
     | '/favoritos'
     | '/filhos'
     | '/painel'
+    | '/admin/conteudo'
+    | '/admin/niveis'
     | '/atividades/$slug'
     | '/brincar/$slug'
     | '/jornada/$numero'
     | '/admin'
     | '/jornada'
+    | '/admin/atividades/$id'
     | '/admin/atividades'
   id:
     | '__root__'
@@ -282,11 +318,14 @@ export interface FileRouteTypes {
     | '/_authenticated/favoritos'
     | '/_authenticated/filhos'
     | '/_authenticated/painel'
+    | '/_authenticated/admin/conteudo'
+    | '/_authenticated/admin/niveis'
     | '/_authenticated/atividades/$slug'
     | '/_authenticated/brincar/$slug'
     | '/_authenticated/jornada/$numero'
     | '/_authenticated/admin/'
     | '/_authenticated/jornada/'
+    | '/_authenticated/admin/atividades/$id'
     | '/_authenticated/admin/atividades/'
   fileRoutesById: FileRoutesById
 }
@@ -422,6 +461,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/conteudo': {
+      id: '/_authenticated/admin/conteudo'
+      path: '/conteudo'
+      fullPath: '/admin/conteudo'
+      preLoaderRoute: typeof AuthenticatedAdminConteudoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/niveis': {
+      id: '/_authenticated/admin/niveis'
+      path: '/niveis'
+      fullPath: '/admin/niveis'
+      preLoaderRoute: typeof AuthenticatedAdminNiveisRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/atividades/$slug': {
       id: '/_authenticated/atividades/$slug'
       path: '/atividades/$slug'
@@ -457,16 +510,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAtividadesIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/atividades/$id': {
+      id: '/_authenticated/admin/atividades/$id'
+      path: '/atividades/$id'
+      fullPath: '/admin/atividades/$id'
+      preLoaderRoute: typeof AuthenticatedAdminAtividadesIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminConteudoRoute: typeof AuthenticatedAdminConteudoRoute
+  AuthenticatedAdminNiveisRoute: typeof AuthenticatedAdminNiveisRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminAtividadesIdRoute: typeof AuthenticatedAdminAtividadesIdRoute
   AuthenticatedAdminAtividadesIndexRoute: typeof AuthenticatedAdminAtividadesIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminConteudoRoute: AuthenticatedAdminConteudoRoute,
+  AuthenticatedAdminNiveisRoute: AuthenticatedAdminNiveisRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminAtividadesIdRoute: AuthenticatedAdminAtividadesIdRoute,
   AuthenticatedAdminAtividadesIndexRoute:
     AuthenticatedAdminAtividadesIndexRoute,
 }

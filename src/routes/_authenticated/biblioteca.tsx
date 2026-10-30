@@ -17,6 +17,18 @@ export const Route = createFileRoute("/_authenticated/biblioteca")({
 
 const ALL = "todos";
 
+function F({ value, onChange, placeholder, items }: { value: string; onChange: (v: string) => void; placeholder: string; items: [string, string][] }) {
+  return (
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger className="rounded-full bg-card" aria-label={placeholder}><SelectValue placeholder={placeholder} /></SelectTrigger>
+      <SelectContent>
+        <SelectItem value={ALL}>{placeholder}: todos</SelectItem>
+        {items.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}
+      </SelectContent>
+    </Select>
+  );
+}
+
 function Page() {
   const acts = useQuery(activitiesQuery);
   const skills = useQuery(skillsQuery);
@@ -49,15 +61,6 @@ function Page() {
     return true;
   });
 
-  const F = ({ value, onChange, placeholder, items }: { value: string; onChange: (v: string) => void; placeholder: string; items: [string, string][] }) => (
-    <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="rounded-full bg-card" aria-label={placeholder}><SelectValue placeholder={placeholder} /></SelectTrigger>
-      <SelectContent>
-        <SelectItem value={ALL}>{placeholder}: todos</SelectItem>
-        {items.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}
-      </SelectContent>
-    </Select>
-  );
 
   return (
     <div className="space-y-5">
