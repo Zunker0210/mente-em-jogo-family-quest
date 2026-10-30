@@ -17,8 +17,13 @@ import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermosRouteImport } from './routes/termos'
+import { Route as AuthenticatedBibliotecaRouteImport } from './routes/_authenticated/biblioteca'
+import { Route as AuthenticatedEvolucaoRouteImport } from './routes/_authenticated/evolucao'
+import { Route as AuthenticatedFavoritosRouteImport } from './routes/_authenticated/favoritos'
 import { Route as AuthenticatedFilhosRouteImport } from './routes/_authenticated/filhos'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
+import { Route as AuthenticatedAtividadesSlugRouteImport } from './routes/_authenticated/atividades.$slug'
+import { Route as AuthenticatedBrincarSlugRouteImport } from './routes/_authenticated/brincar.$slug'
 import { Route as AuthenticatedJornadaIndexRouteImport } from './routes/_authenticated/jornada.index'
 import { Route as AuthenticatedJornadaNumeroRouteImport } from './routes/_authenticated/jornada.$numero'
 
@@ -61,6 +66,21 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBibliotecaRoute = AuthenticatedBibliotecaRouteImport.update({
+  id: '/biblioteca',
+  path: '/biblioteca',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedEvolucaoRoute = AuthenticatedEvolucaoRouteImport.update({
+  id: '/evolucao',
+  path: '/evolucao',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFavoritosRoute = AuthenticatedFavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedFilhosRoute = AuthenticatedFilhosRouteImport.update({
   id: '/filhos',
   path: '/filhos',
@@ -71,6 +91,18 @@ const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   path: '/painel',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAtividadesSlugRoute =
+  AuthenticatedAtividadesSlugRouteImport.update({
+    id: '/atividades/$slug',
+    path: '/atividades/$slug',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedBrincarSlugRoute =
+  AuthenticatedBrincarSlugRouteImport.update({
+    id: '/brincar/$slug',
+    path: '/brincar/$slug',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedJornadaIndexRoute =
   AuthenticatedJornadaIndexRouteImport.update({
     id: '/jornada/',
@@ -92,8 +124,13 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/termos': typeof TermosRoute
+  '/biblioteca': typeof AuthenticatedBibliotecaRoute
+  '/evolucao': typeof AuthenticatedEvolucaoRoute
+  '/favoritos': typeof AuthenticatedFavoritosRoute
   '/filhos': typeof AuthenticatedFilhosRoute
   '/painel': typeof AuthenticatedPainelRoute
+  '/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
+  '/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
   '/jornada/': typeof AuthenticatedJornadaIndexRoute
 }
@@ -105,8 +142,13 @@ export interface FileRoutesByTo {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/termos': typeof TermosRoute
+  '/biblioteca': typeof AuthenticatedBibliotecaRoute
+  '/evolucao': typeof AuthenticatedEvolucaoRoute
+  '/favoritos': typeof AuthenticatedFavoritosRoute
   '/filhos': typeof AuthenticatedFilhosRoute
   '/painel': typeof AuthenticatedPainelRoute
+  '/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
+  '/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
   '/jornada': typeof AuthenticatedJornadaIndexRoute
 }
@@ -120,8 +162,13 @@ export interface FileRoutesById {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/termos': typeof TermosRoute
+  '/_authenticated/biblioteca': typeof AuthenticatedBibliotecaRoute
+  '/_authenticated/evolucao': typeof AuthenticatedEvolucaoRoute
+  '/_authenticated/favoritos': typeof AuthenticatedFavoritosRoute
   '/_authenticated/filhos': typeof AuthenticatedFilhosRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
+  '/_authenticated/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
+  '/_authenticated/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
   '/_authenticated/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
   '/_authenticated/jornada/': typeof AuthenticatedJornadaIndexRoute
 }
@@ -135,8 +182,13 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/termos'
+    | '/biblioteca'
+    | '/evolucao'
+    | '/favoritos'
     | '/filhos'
     | '/painel'
+    | '/atividades/$slug'
+    | '/brincar/$slug'
     | '/jornada/$numero'
     | '/jornada/'
   fileRoutesByTo: FileRoutesByTo
@@ -148,8 +200,13 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/termos'
+    | '/biblioteca'
+    | '/evolucao'
+    | '/favoritos'
     | '/filhos'
     | '/painel'
+    | '/atividades/$slug'
+    | '/brincar/$slug'
     | '/jornada/$numero'
     | '/jornada'
   id:
@@ -162,8 +219,13 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/termos'
+    | '/_authenticated/biblioteca'
+    | '/_authenticated/evolucao'
+    | '/_authenticated/favoritos'
     | '/_authenticated/filhos'
     | '/_authenticated/painel'
+    | '/_authenticated/atividades/$slug'
+    | '/_authenticated/brincar/$slug'
     | '/_authenticated/jornada/$numero'
     | '/_authenticated/jornada/'
   fileRoutesById: FileRoutesById
@@ -237,6 +299,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/biblioteca': {
+      id: '/_authenticated/biblioteca'
+      path: '/biblioteca'
+      fullPath: '/biblioteca'
+      preLoaderRoute: typeof AuthenticatedBibliotecaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/evolucao': {
+      id: '/_authenticated/evolucao'
+      path: '/evolucao'
+      fullPath: '/evolucao'
+      preLoaderRoute: typeof AuthenticatedEvolucaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/favoritos': {
+      id: '/_authenticated/favoritos'
+      path: '/favoritos'
+      fullPath: '/favoritos'
+      preLoaderRoute: typeof AuthenticatedFavoritosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/filhos': {
       id: '/_authenticated/filhos'
       path: '/filhos'
@@ -249,6 +332,20 @@ declare module '@tanstack/react-router' {
       path: '/painel'
       fullPath: '/painel'
       preLoaderRoute: typeof AuthenticatedPainelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/atividades/$slug': {
+      id: '/_authenticated/atividades/$slug'
+      path: '/atividades/$slug'
+      fullPath: '/atividades/$slug'
+      preLoaderRoute: typeof AuthenticatedAtividadesSlugRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/brincar/$slug': {
+      id: '/_authenticated/brincar/$slug'
+      path: '/brincar/$slug'
+      fullPath: '/brincar/$slug'
+      preLoaderRoute: typeof AuthenticatedBrincarSlugRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/jornada/': {
@@ -269,15 +366,25 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBibliotecaRoute: typeof AuthenticatedBibliotecaRoute
+  AuthenticatedEvolucaoRoute: typeof AuthenticatedEvolucaoRoute
+  AuthenticatedFavoritosRoute: typeof AuthenticatedFavoritosRoute
   AuthenticatedFilhosRoute: typeof AuthenticatedFilhosRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedAtividadesSlugRoute: typeof AuthenticatedAtividadesSlugRoute
+  AuthenticatedBrincarSlugRoute: typeof AuthenticatedBrincarSlugRoute
   AuthenticatedJornadaNumeroRoute: typeof AuthenticatedJornadaNumeroRoute
   AuthenticatedJornadaIndexRoute: typeof AuthenticatedJornadaIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBibliotecaRoute: AuthenticatedBibliotecaRoute,
+  AuthenticatedEvolucaoRoute: AuthenticatedEvolucaoRoute,
+  AuthenticatedFavoritosRoute: AuthenticatedFavoritosRoute,
   AuthenticatedFilhosRoute: AuthenticatedFilhosRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+  AuthenticatedAtividadesSlugRoute: AuthenticatedAtividadesSlugRoute,
+  AuthenticatedBrincarSlugRoute: AuthenticatedBrincarSlugRoute,
   AuthenticatedJornadaNumeroRoute: AuthenticatedJornadaNumeroRoute,
   AuthenticatedJornadaIndexRoute: AuthenticatedJornadaIndexRoute,
 }
