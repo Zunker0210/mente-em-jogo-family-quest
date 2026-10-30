@@ -10,16 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermosRouteImport } from './routes/termos'
+import { Route as AuthenticatedFilhosRouteImport } from './routes/_authenticated/filhos'
+import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
+import { Route as AuthenticatedJornadaIndexRouteImport } from './routes/_authenticated/jornada.index'
+import { Route as AuthenticatedJornadaNumeroRouteImport } from './routes/_authenticated/jornada.$numero'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -52,6 +61,28 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedFilhosRoute = AuthenticatedFilhosRouteImport.update({
+  id: '/filhos',
+  path: '/filhos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedJornadaIndexRoute =
+  AuthenticatedJornadaIndexRouteImport.update({
+    id: '/jornada/',
+    path: '/jornada/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedJornadaNumeroRoute =
+  AuthenticatedJornadaNumeroRouteImport.update({
+    id: '/jornada/$numero',
+    path: '/jornada/$numero',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +92,10 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/termos': typeof TermosRoute
+  '/filhos': typeof AuthenticatedFilhosRoute
+  '/painel': typeof AuthenticatedPainelRoute
+  '/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
+  '/jornada/': typeof AuthenticatedJornadaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,16 +105,25 @@ export interface FileRoutesByTo {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/termos': typeof TermosRoute
+  '/filhos': typeof AuthenticatedFilhosRoute
+  '/painel': typeof AuthenticatedPainelRoute
+  '/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
+  '/jornada': typeof AuthenticatedJornadaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/como-funciona': typeof ComoFuncionaRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/termos': typeof TermosRoute
+  '/_authenticated/filhos': typeof AuthenticatedFilhosRoute
+  '/_authenticated/painel': typeof AuthenticatedPainelRoute
+  '/_authenticated/jornada/$numero': typeof AuthenticatedJornadaNumeroRoute
+  '/_authenticated/jornada/': typeof AuthenticatedJornadaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +135,10 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/termos'
+    | '/filhos'
+    | '/painel'
+    | '/jornada/$numero'
+    | '/jornada/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,19 +148,29 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/termos'
+    | '/filhos'
+    | '/painel'
+    | '/jornada/$numero'
+    | '/jornada'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/auth'
     | '/como-funciona'
     | '/planos'
     | '/privacidade'
     | '/reset-password'
     | '/termos'
+    | '/_authenticated/filhos'
+    | '/_authenticated/painel'
+    | '/_authenticated/jornada/$numero'
+    | '/_authenticated/jornada/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ComoFuncionaRoute: typeof ComoFuncionaRoute
   PlanosRoute: typeof PlanosRoute
@@ -128,6 +186,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -172,11 +237,57 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/filhos': {
+      id: '/_authenticated/filhos'
+      path: '/filhos'
+      fullPath: '/filhos'
+      preLoaderRoute: typeof AuthenticatedFilhosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/painel': {
+      id: '/_authenticated/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof AuthenticatedPainelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/jornada/': {
+      id: '/_authenticated/jornada/'
+      path: '/jornada'
+      fullPath: '/jornada/'
+      preLoaderRoute: typeof AuthenticatedJornadaIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/jornada/$numero': {
+      id: '/_authenticated/jornada/$numero'
+      path: '/jornada/$numero'
+      fullPath: '/jornada/$numero'
+      preLoaderRoute: typeof AuthenticatedJornadaNumeroRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedFilhosRoute: typeof AuthenticatedFilhosRoute
+  AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedJornadaNumeroRoute: typeof AuthenticatedJornadaNumeroRoute
+  AuthenticatedJornadaIndexRoute: typeof AuthenticatedJornadaIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedFilhosRoute: AuthenticatedFilhosRoute,
+  AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+  AuthenticatedJornadaNumeroRoute: AuthenticatedJornadaNumeroRoute,
+  AuthenticatedJornadaIndexRoute: AuthenticatedJornadaIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ComoFuncionaRoute: ComoFuncionaRoute,
   PlanosRoute: PlanosRoute,
