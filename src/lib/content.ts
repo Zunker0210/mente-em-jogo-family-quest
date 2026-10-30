@@ -22,9 +22,7 @@ export const levelsQuery = queryOptions({
   },
 });
 
-export const activitiesQuery = queryOptions({
-  queryKey: ["activities", "published"],
-  queryFn: async () => {
+async function fetchActivities() {
     const { data, error } = await supabase
       .from("activities")
       .select(ACTIVITY_SELECT)
@@ -32,9 +30,9 @@ export const activitiesQuery = queryOptions({
       .order("sort_order");
     if (error) throw error;
     return (data ?? []).sort((a, b) => a.weeks.week_number - b.weeks.week_number || a.position - b.position);
-  },
-});
-export type ActivityRow = Awaited<ReturnType<typeof activitiesQuery.queryFn & {}>>[number];
+}
+export const activitiesQuery = queryOptions({ queryKey: ["activities", "published"], queryFn: fetchActivities });
+export type ActivityRow = Awaited<ReturnType<typeof fetchActivities>>[number];
 
 export const activityBySlugQuery = (slug: string) =>
   queryOptions({
@@ -53,7 +51,7 @@ export const sessionsQuery = (childId: string | undefined) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("activity_sessions")
-        .select("*, activities(title, slug, mode:has_physical_mode, activity_skills(skills(key, name)), weeks(week_number, levels(number)))")
+        .select("*, activities(title, slug, activity_skills(skills(key, name)), weeks(week_number, levels(number)))")
         .eq("child_id", childId!)
         .order("completed_at", { ascending: false });
       if (error) throw error;
