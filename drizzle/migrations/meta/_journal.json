@@ -8,6 +8,13 @@
       "when": 1793357815707,
       "tag": "0000_mente_em_jogo_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793358012393,
+      "tag": "0001_mente_em_jogo_seed_conteudo",
+      "breakpoints": true
     }
   ]
 }
