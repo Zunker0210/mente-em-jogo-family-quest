@@ -36,7 +36,7 @@ function Page() {
       <p className="mt-1 text-muted-foreground">Trilhas progressivas de desafio. Dá para repetir, voltar e escolher outros caminhos.</p>
       <ol className="relative mt-8 space-y-4 before:absolute before:bottom-4 before:left-7 before:top-4 before:w-1 before:rounded before:bg-border">
         {(levels.data ?? []).map((l) => {
-          const accessible = canAccessLevel(l.number, { isPremium: !!account?.isPremium, isAdmin: account?.isAdmin });
+          const accessible = canAccessLevel(l.number, { isPremium: !!account?.isPremium, isAdmin: !!account?.isAdmin });
           const doneDistinct = (acts.data ?? []).filter((a) => a.weeks.levels.number === l.number && done.has(a.id)).length;
           const st = levelState({ levelNumber: l.number, publishedCount: l.publishedCount, accessible, doneDistinct });
           const S = STYLE[st];

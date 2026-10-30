@@ -62,7 +62,7 @@ function Page() {
   const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
   async function save() {
-    if (!f.title.trim() || !f.week_id) return toast.error("Informe título e semana.");
+    if (!f.title.trim() || !f.week_id) { toast.error("Informe título e semana."); return; }
     const row = {
       week_id: f.week_id, position: Number(f.position), title: f.title.trim(), slug: f.slug.trim() || slugify(f.title),
       description: f.description, objectives: f.objectives, recommended_development_stage: f.recommended_development_stage,
@@ -70,12 +70,12 @@ function Page() {
       instructions: lines(f.instructions), text_example: f.text_example, pedagogical_notes: f.pedagogical_notes, practical_tips: lines(f.practical_tips),
       simplified_variant: f.simplified_variant, extra_challenge: f.extra_challenge, safety_notes: f.safety_notes, status: f.status, sort_order: Number(f.position),
     };
-    if (row.status === "published" && !canPublishActivity(row)) return toast.error("Para publicar, preencha descrição, objetivo, materiais e passo a passo.");
+    if (row.status === "published" && !canPublishActivity(row)) { toast.error("Para publicar, preencha descrição, objetivo, materiais e passo a passo."); return; }
     setBusy(true);
     const res = isNew ? await supabase.from("activities").insert(row).select("id").single() : await supabase.from("activities").update(row).eq("id", id).select("id").single();
     if (res.error) {
       setBusy(false);
-      return toast.error(res.error.message.includes("unique") ? "Já existe atividade nessa posição ou com esse endereço." : res.error.message);
+      { toast.error(res.error.message.includes("unique") ? "Já existe atividade nessa posição ou com esse endereço." : res.error.message); return; }
     }
     const aid = res.data.id;
     await supabase.from("activity_skills").delete().eq("activity_id", aid);

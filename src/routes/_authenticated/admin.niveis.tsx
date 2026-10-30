@@ -38,7 +38,7 @@ function Page() {
     const patch = edits[id];
     if (!patch) return;
     const { error } = await supabase.from(table).update({ ...patch, updated_at: new Date().toISOString() } as never).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Salvo");
     setEdits((e) => ({ ...e, [id]: {} }));
     qc.invalidateQueries({ queryKey: ["levels"] });

@@ -27,7 +27,7 @@ function Page() {
   if (levels.isLoading || acts.isLoading) return <Loading />;
   const level = levels.data?.find((l) => l.number === n);
   if (!level) return <Empty title="Nível não encontrado" />;
-  const accessible = canAccessLevel(n, { isPremium: !!account?.isPremium, isAdmin: account?.isAdmin });
+  const accessible = canAccessLevel(n, { isPremium: !!account?.isPremium, isAdmin: !!account?.isAdmin });
   const done = new Set((sessions.data ?? []).map((s) => s.activity_id));
 
   return (

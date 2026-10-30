@@ -19,7 +19,7 @@ function Editor({ k, initial }: { k: string; initial: Doc }) {
   useEffect(() => setD(initial), [initial]);
   async function save() {
     const { error } = await supabase.from("site_settings").upsert({ key: k, value_json: d, updated_at: new Date().toISOString() });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Página atualizada");
   }
   return (

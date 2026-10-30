@@ -28,14 +28,14 @@ function Page() {
 
   async function saveName() {
     const { error } = await supabase.from("profiles").update({ display_name: name.trim().slice(0, 80), updated_at: new Date().toISOString() }).eq("id", data!.user.id);
-    if (error) return toast.error("Não foi possível salvar.");
+    if (error) { toast.error("Não foi possível salvar."); return; }
     toast.success("Dados atualizados");
     qc.invalidateQueries({ queryKey: ["account"] });
   }
   async function savePw() {
-    if (pw.length < 8) return toast.error("A nova senha precisa de pelo menos 8 caracteres");
+    if (pw.length < 8) { toast.error("A nova senha precisa de pelo menos 8 caracteres"); return; }
     const { error } = await supabase.auth.updateUser({ password: pw, current_password: current } as { password: string });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Senha alterada");
     setPw("");
     setCurrent("");

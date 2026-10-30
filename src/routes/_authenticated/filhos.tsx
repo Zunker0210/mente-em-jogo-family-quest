@@ -58,7 +58,7 @@ function Page() {
   const save = useMutation({
     mutationFn: async () => {
       const p = schema.safeParse(form);
-      if (!p.success) throw new Error(p.error.issues[0].message);
+      if (!p.success) throw new Error(p.error.issues[0]?.message ?? "Dados inválidos");
       const year = form.birth_year ? Number(form.birth_year) : null;
       if (year && (year < 2000 || year > new Date().getFullYear())) throw new Error("Ano de nascimento inválido");
       const row = {

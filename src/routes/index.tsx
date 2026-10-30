@@ -31,7 +31,7 @@ const FAQ = [
   ["É um teste ou tratamento?", "Não. São brincadeiras de estímulo. Não fazemos diagnóstico, não medimos inteligência e não prometemos resultados clínicos."],
   ["Preciso de telas?", "Não. Todas as atividades têm o Modo Fora da Tela, com materiais simples de casa."],
   ["A criança tem login próprio?", "Não. A conta é do responsável, que cadastra o perfil da criança apenas com um apelido."],
-];
+] as const;
 
 function Index() {
   const { data: levels } = useQuery({

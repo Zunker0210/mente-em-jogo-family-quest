@@ -11,9 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>) => ({
-    modo: s.modo === "cadastro" ? ("cadastro" as const) : s.modo === "recuperar" ? ("recuperar" as const) : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>): { modo?: "cadastro" | "recuperar" } =>
+    s["modo"] === "cadastro" || s["modo"] === "recuperar" ? { modo: s["modo"] } : {},
   head: () => ({
     meta: [
       { title: "Entrar — Mente em Jogo" },
@@ -52,14 +51,14 @@ function AuthPage() {
     try {
       if (mode === "recuperar") {
         const em = z.string().email().safeParse(email.trim());
-        if (!em.success) return toast.error("E-mail inválido");
+        if (!em.success) { toast.error("E-mail inválido"); return; }
         const { error } = await supabase.auth.resetPasswordForEmail(em.data, { redirectTo: `${window.location.origin}/reset-password` });
         if (error) throw error;
         setSent("Enviamos um link para redefinir sua senha. Confira sua caixa de entrada.");
         return;
       }
       const parsed = schema.safeParse({ email, password });
-      if (!parsed.success) return toast.error(parsed.error.issues[0].message);
+      if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos"); return; }
       if (mode === "cadastro") {
         const { data, error } = await supabase.auth.signUp({
           email: parsed.data.email,
@@ -86,7 +85,7 @@ function AuthPage() {
 
   async function social(provider: "google" | "lovable") {
     const res = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
-    if (res.error) return toast.error("Não foi possível entrar agora.");
+    if (res.error) { toast.error("Não foi possível entrar agora."); return; }
     if (res.redirected) return;
     navigate({ to: "/painel" });
   }
