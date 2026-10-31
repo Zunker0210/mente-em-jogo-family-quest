@@ -36,6 +36,13 @@
       "when": 1793457164003,
       "tag": "0004_entrega_1_1_personalizacao_nome_crianca",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793457625184,
+      "tag": "0005_entrega_1_1_conflito_concorrente",
+      "breakpoints": true
     }
   ]
 }
