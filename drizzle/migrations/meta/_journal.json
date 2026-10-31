@@ -22,6 +22,20 @@
       "when": 1793359563134,
       "tag": "0002_tighten_catalog_read_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793457117899,
+      "tag": "0003_entrega_1_1_seguranca_hierarquia_salvamento",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793457164003,
+      "tag": "0004_entrega_1_1_personalizacao_nome_crianca",
+      "breakpoints": true
     }
   ]
 }

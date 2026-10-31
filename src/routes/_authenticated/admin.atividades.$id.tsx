@@ -30,6 +30,12 @@ const blank: F = {
   materials: "", preparation: "", instructions: "", text_example: "", pedagogical_notes: "", practical_tips: "",
   simplified_variant: "", extra_challenge: "", safety_notes: "", status: "draft", skills: [],
 };
+function saveErrorMessage(msg?: string, code?: string) {
+  if (code === "42501") return "Você não tem permissão para salvar atividades.";
+  if (msg && ["22023", "23505", "40001", "P0002", "P0001"].includes(code ?? "")) return msg;
+  if (msg?.includes("Atividade incompleta")) return msg;
+  return "Não foi possível salvar. Nenhuma alteração foi aplicada; tente novamente.";
+}
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 
 function Page() {
@@ -72,18 +78,17 @@ function Page() {
     };
     if (row.status === "published" && !canPublishActivity(row)) { toast.error("Para publicar, preencha descrição, objetivo, materiais e passo a passo."); return; }
     setBusy(true);
-    const res = isNew ? await supabase.from("activities").insert(row).select("id").single() : await supabase.from("activities").update(row).eq("id", id).select("id").single();
-    if (res.error) {
-      setBusy(false);
-      { toast.error(res.error.message.includes("unique") ? "Já existe atividade nessa posição ou com esse endereço." : res.error.message); return; }
-    }
-    const aid = res.data.id;
-    await supabase.from("activity_skills").delete().eq("activity_id", aid);
-    if (f.skills.length) await supabase.from("activity_skills").insert(f.skills.map((skill_id) => ({ activity_id: aid, skill_id })));
+    const { error, data: aid } = await supabase.rpc("admin_save_activity", {
+      p_id: isNew ? null : id,
+      p_data: row,
+      p_skill_ids: f.skills,
+      p_expected_updated_at: isNew ? null : act.data?.updated_at ?? null,
+    } as never);
     setBusy(false);
+    if (error || !aid) { toast.error(saveErrorMessage(error?.message, error?.code)); return; }
     toast.success("Atividade salva");
-    qc.invalidateQueries();
-    if (isNew) navigate({ to: "/admin/atividades/$id", params: { id: aid } });
+    await qc.invalidateQueries();
+    if (isNew) navigate({ to: "/admin/atividades/$id", params: { id: aid as string } });
   }
 
   if (!isNew && act.isLoading) return <Loading />;

@@ -669,6 +669,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_save_activity: {
+        Args: {
+          p_data: Json
+          p_expected_updated_at?: string
+          p_id: string
+          p_skill_ids: string[]
+        }
+        Returns: string
+      }
       admin_stats: { Args: never; Returns: Json }
       can_access_week: { Args: { _week_id: string }; Returns: boolean }
       has_premium: { Args: { _user_id: string }; Returns: boolean }
