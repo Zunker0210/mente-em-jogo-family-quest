@@ -32,7 +32,7 @@ const blank: F = {
 };
 function saveErrorMessage(msg?: string, code?: string) {
   if (code === "42501") return "Você não tem permissão para salvar atividades.";
-  if (msg && ["22023", "23505", "40001", "P0002", "P0001"].includes(code ?? "")) return msg;
+  if (msg && ["22023", "23505", "PT409", "P0002", "P0001"].includes(code ?? "")) return msg;
   if (msg?.includes("Atividade incompleta")) return msg;
   return "Não foi possível salvar. Nenhuma alteração foi aplicada; tente novamente.";
 }
