@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Clock, Heart, Printer, ShieldAlert, Lightbulb, Package, ListChecks, Sparkles, Feather, Rocket, ArrowLeft, Hand, MonitorSmartphone, Lock } from "lucide-react";
 import { activityBySlugQuery, sessionsQuery } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
+import { personalizeActivity } from "@/lib/personalize";
 import { useFavorites } from "@/lib/use-favorite";
 import { COMPLETION_LABEL } from "@/lib/rules";
 import { Loading, Empty, NeedChild } from "@/components/states";
@@ -31,7 +32,7 @@ function Page() {
   const { favorites, toggle } = useFavorites(child?.id);
   const sessions = useQuery(sessionsQuery(child?.id));
   if (q.isLoading) return <Loading />;
-  const a = q.data;
+  const a = q.data ? personalizeActivity(q.data, child?.nickname) : null;
   if (!a)
     return (
       <Empty title="Atividade indisponível" action={<Button asChild className="rounded-full"><Link to="/assinatura">Ver planos</Link></Button>}>

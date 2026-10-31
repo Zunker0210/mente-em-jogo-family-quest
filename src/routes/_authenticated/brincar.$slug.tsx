@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { activityBySlugQuery } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
+import { personalizeActivity } from "@/lib/personalize";
 import { Loading, Empty } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { RegisterSessionDialog } from "@/components/register-session";
@@ -20,7 +21,7 @@ function Page() {
   const navigate = useNavigate();
   const [step, setStep] = useState(-1);
   if (q.isLoading) return <Loading />;
-  const a = q.data;
+  const a = q.data ? personalizeActivity(q.data, child?.nickname) : null;
   if (!a) return <Empty title="Atividade indisponível" />;
   const total = a.instructions.length;
   const finished = step >= total;
