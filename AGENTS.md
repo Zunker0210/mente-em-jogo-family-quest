@@ -13,5 +13,8 @@
 - Data access goes through the browser Cloud client with RLS as the security boundary; server functions (`src/lib/*.functions.ts`) only for privileged actions (account deletion, admin premium grant). Why: family isolation and plan gating must hold even if UI is bypassed.
 - Plan gating lives in the database (`has_premium`, `can_access_week`, `max_children_for`, children-limit trigger); `src/lib/rules.ts` only mirrors it for UI and is covered by tests. Why: never trust the client for Premium.
 - Activity publishing is validated by a DB trigger (description, objective, materials, steps required). Why: incomplete content must never appear as available.
-- Roles live in `user_roles` (first signup becomes admin); never on profiles. Why: prevent privilege escalation.
+- Roles live in `user_roles`; signup only ever grants `responsavel`, admin is granted by an existing admin, and a trigger blocks removing the last admin. If no admin exists, the project owner recovers by running a migration that inserts the admin row for a known user id. Why: prevent privilege escalation.
+- Content access requires level, week and activity all published plus plan permission (`can_access_week`, `level_summary`). Why: drafts/archived must not leak by direct URL.
+- Admin activity saves go through the transactional `admin_save_activity` RPC (role checked in DB, optimistic concurrency via `updated_at`); never write activities/skills separately from the client. Why: no partial saves.
+- Activity text stores the child as `{{nomeCrianca}}`; render through `personalizeActivity` (`src/lib/personalize.ts`), never mutate family records. Why: content serves any family.
 - Selected child profile is kept in localStorage via `ChildProvider` (`src/lib/children.tsx`). Why: quick switching without extra tables.
