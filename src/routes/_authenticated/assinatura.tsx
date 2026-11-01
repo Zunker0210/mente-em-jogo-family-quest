@@ -30,8 +30,8 @@ function Page() {
       <div className="flex items-start gap-3 rounded-3xl bg-sun/25 p-5">
         <CreditCard className="mt-0.5 h-6 w-6 shrink-0" />
         <div>
-          <p className="font-bold">Pagamento indisponível no momento</p>
-          <p className="text-sm">A assinatura online ainda não foi ativada. Você continua usando o plano gratuito normalmente.</p>
+          <p className="font-bold">Contratação do Premium em preparação</p>
+          <p className="text-sm">A contratação online do plano Premium está em preparação e ainda não há cobrança pelo site. Seu plano atual continua funcionando normalmente.</p>
         </div>
       </div>
       <PlansGrid current={data.isPremium ? "premium" : "free"} />

@@ -110,31 +110,37 @@ export type Database = {
         Row: {
           activity_id: string
           alt_text: string
+          created_at: string
           external_url: string | null
           id: string
           media_type: string
           rights_note: string
           sort_order: number
+          step_index: number | null
           storage_path: string | null
         }
         Insert: {
           activity_id: string
           alt_text?: string
+          created_at?: string
           external_url?: string | null
           id?: string
           media_type: string
           rights_note?: string
           sort_order?: number
+          step_index?: number | null
           storage_path?: string | null
         }
         Update: {
           activity_id?: string
           alt_text?: string
+          created_at?: string
           external_url?: string | null
           id?: string
           media_type?: string
           rights_note?: string
           sort_order?: number
+          step_index?: number | null
           storage_path?: string | null
         }
         Relationships: [
@@ -623,6 +629,30 @@ export type Database = {
         }
         Relationships: []
       }
+      user_terms_acceptance: {
+        Row: {
+          accepted_at: string
+          id: string
+          privacy_version: string | null
+          terms_version: string
+          user_id: string
+        }
+        Insert: {
+          accepted_at?: string
+          id?: string
+          privacy_version?: string | null
+          terms_version: string
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string
+          id?: string
+          privacy_version?: string | null
+          terms_version?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       weeks: {
         Row: {
           id: string
@@ -669,6 +699,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_current_terms: { Args: never; Returns: Json }
       admin_save_activity: {
         Args: {
           p_data: Json
@@ -680,6 +711,7 @@ export type Database = {
       }
       admin_stats: { Args: never; Returns: Json }
       can_access_week: { Args: { _week_id: string }; Returns: boolean }
+      has_accepted_current_terms: { Args: never; Returns: boolean }
       has_premium: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {

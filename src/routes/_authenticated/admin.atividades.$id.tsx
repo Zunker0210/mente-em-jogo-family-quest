@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AdminMedia } from "@/components/admin-media";
 import { STATUS_LABEL, type ContentStatus } from "@/components/status-badge";
 
 export const Route = createFileRoute("/_authenticated/admin/atividades/$id")({
@@ -142,6 +143,7 @@ function Page() {
           </div>
         </fieldset>
       </div>
+      {!isNew && <AdminMedia activityId={id} steps={act.data?.instructions ?? []} />}
       <div className="sticky bottom-20 flex flex-wrap items-center gap-3 rounded-3xl border bg-card p-4 shadow-soft md:bottom-4">
         <Select value={f.status} onValueChange={(v) => setF({ ...f, status: v as ContentStatus })}>
           <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>

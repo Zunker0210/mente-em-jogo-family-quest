@@ -22,7 +22,7 @@ export function PlansGrid({ current }: { current?: "free" | "premium" }) {
               {current === p.code && <span className="rounded-full bg-mint px-3 py-1 text-xs font-bold text-mint-foreground">Seu plano</span>}
             </div>
             <p className="mt-1 text-lg font-semibold">
-              {premium ? (p.monthly_price ? `R$ ${Number(p.monthly_price).toFixed(2)}/mês` : "Preço em definição") : "Grátis"}
+              {premium ? (p.monthly_price ? `R$ ${Number(p.monthly_price).toFixed(2)}/mês` : "Contratação em preparação") : "Grátis"}
             </p>
             <ul className="mt-4 space-y-2">
               {features.map((f) => (

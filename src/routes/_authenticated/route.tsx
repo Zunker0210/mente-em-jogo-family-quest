@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell } from "@/components/app-shell";
+import { TermsGate } from "@/components/terms-gate";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -9,8 +10,10 @@ export const Route = createFileRoute("/_authenticated")({
     if (!data.user) throw redirect({ to: "/auth" });
   },
   component: () => (
-    <AppShell>
-      <Outlet />
-    </AppShell>
+    <TermsGate>
+      <AppShell>
+        <Outlet />
+      </AppShell>
+    </TermsGate>
   ),
 });
