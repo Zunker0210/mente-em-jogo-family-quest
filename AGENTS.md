@@ -18,3 +18,6 @@
 - Admin activity saves go through the transactional `admin_save_activity` RPC (role checked in DB, optimistic concurrency via `updated_at`); never write activities/skills separately from the client. Why: no partial saves.
 - Activity text stores the child as `{{nomeCrianca}}`; render through `personalizeActivity` (`src/lib/personalize.ts`), never mutate family records. Why: content serves any family.
 - Selected child profile is kept in localStorage via `ChildProvider` (`src/lib/children.tsx`). Why: quick switching without extra tables.
+- Legal docs live in `site_settings` (`title`, `body` as Markdown, `version`); render only via `SafeMarkdown` (`src/components/markdown.tsx`, no raw HTML, safe URLs). Why: admins edit text without any script injection risk.
+- Terms acceptance is recorded only through the `accept_current_terms` DB function (server sets version and time; table is read-only for users) and requested by `TermsGate` in the authenticated layout. Why: acceptance records must not be forged, edited or deleted.
+- Activity images live in the private `activity-media` bucket; reads use short-lived signed URLs and storage RLS mirrors activity visibility; `step_index` links an image to a step (out-of-range = general). Why: Premium/draft media must not leak by URL.
