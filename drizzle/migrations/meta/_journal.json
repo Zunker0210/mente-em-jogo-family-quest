@@ -43,6 +43,13 @@
       "when": 1793457625184,
       "tag": "0005_entrega_1_1_conflito_concorrente",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793496023588,
+      "tag": "0006_entrega_1_2_midias_termos",
+      "breakpoints": true
     }
   ]
 }
