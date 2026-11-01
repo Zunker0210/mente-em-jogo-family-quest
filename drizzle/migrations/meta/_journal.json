@@ -50,6 +50,13 @@
       "when": 1793496023588,
       "tag": "0006_entrega_1_2_midias_termos",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793496094054,
+      "tag": "0007_entrega_1_2_documentos_legais_markdown",
+      "breakpoints": true
     }
   ]
 }
