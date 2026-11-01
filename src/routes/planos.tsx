@@ -15,7 +15,7 @@ export const Route = createFileRoute("/planos")({
     <PublicLayout>
       <div className="mx-auto max-w-4xl px-4 py-14">
         <h1 className="text-4xl font-extrabold">Planos e preços</h1>
-        <p className="mt-3 text-muted-foreground">Comece grátis com o nível 1 completo. A assinatura Premium online será liberada em breve.</p>
+        <p className="mt-3 text-muted-foreground">Comece grátis com o nível 1 completo. A contratação do plano Premium está em preparação.</p>
         <div className="mt-8"><PlansGrid /></div>
       </div>
     </PublicLayout>

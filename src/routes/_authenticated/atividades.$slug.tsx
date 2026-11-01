@@ -4,6 +4,7 @@ import { Clock, Heart, Printer, ShieldAlert, Lightbulb, Package, ListChecks, Spa
 import { activityBySlugQuery, sessionsQuery } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
 import { personalizeActivity } from "@/lib/personalize";
+import { generalMedia, mediaForStep, useActivityMedia } from "@/lib/media";
 import { useFavorites } from "@/lib/use-favorite";
 import { COMPLETION_LABEL } from "@/lib/rules";
 import { Loading, Empty, NeedChild } from "@/components/states";
@@ -31,6 +32,7 @@ function Page() {
   const { child } = useSelectedChild();
   const { favorites, toggle } = useFavorites(child?.id);
   const sessions = useQuery(sessionsQuery(child?.id));
+  const media = useActivityMedia(q.data?.id);
   if (q.isLoading) return <Loading />;
   const a = q.data ? personalizeActivity(q.data, child?.nickname) : null;
   if (!a)
@@ -90,10 +92,19 @@ function Page() {
       <Block icon={ListChecks} title="Passo a passo">
         <ol className="space-y-3">
           {a.instructions.map((s, i) => (
-            <li key={i} className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span><span className="pt-0.5">{s}</span></li>
+            <li key={i} className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span><div className="pt-0.5"><span>{s}</span>{(() => { const m = mediaForStep(media.data ?? [], i, a.instructions.length); return m ? <img src={m.url} alt={m.alt_text} loading="lazy" className="mt-2 max-h-64 rounded-2xl object-cover" /> : null; })()}</div></li>
           ))}
         </ol>
       </Block>
+      {(media.data?.length ?? 0) > 0 && (
+        <Block icon={Sparkles} title="Galeria">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[...generalMedia(media.data ?? [], a.instructions.length), ...(media.data ?? []).filter((m) => m.step_index !== null && m.step_index < a.instructions.length)].map((m) => (
+              <figure key={m.id}><img src={m.url} alt={m.alt_text} loading="lazy" className="aspect-video w-full rounded-2xl object-cover" /><figcaption className="mt-1 text-sm text-muted-foreground">{m.step_index !== null && m.step_index < a.instructions.length ? `Passo ${m.step_index + 1} · ` : ""}{m.alt_text}</figcaption></figure>
+            ))}
+          </div>
+        </Block>
+      )}
       {a.text_example && <Block icon={Sparkles} title="Exemplo" tone="bg-sun/20"><p className="italic">{a.text_example}</p></Block>}
       {a.pedagogical_notes && <Block icon={Lightbulb} title="Orientações pedagógicas"><p>{a.pedagogical_notes}</p></Block>}
       {a.practical_tips.length > 0 && (

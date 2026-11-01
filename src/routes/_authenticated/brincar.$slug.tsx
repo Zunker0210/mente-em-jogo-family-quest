@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { activityBySlugQuery } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
 import { personalizeActivity } from "@/lib/personalize";
+import { mediaForStep, useActivityMedia } from "@/lib/media";
 import { Loading, Empty } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { RegisterSessionDialog } from "@/components/register-session";
@@ -20,6 +21,7 @@ function Page() {
   const { child } = useSelectedChild();
   const navigate = useNavigate();
   const [step, setStep] = useState(-1);
+  const media = useActivityMedia(q.data?.id);
   if (q.isLoading) return <Loading />;
   const a = q.data ? personalizeActivity(q.data, child?.nickname) : null;
   if (!a) return <Empty title="Atividade indisponível" />;
@@ -62,7 +64,10 @@ function Page() {
             )}
           </div>
         ) : (
-          <p className="text-center font-display text-3xl font-bold leading-snug md:text-4xl" aria-live="polite">{a.instructions[step]}</p>
+          <div className="space-y-5">
+            {(() => { const m = mediaForStep(media.data ?? [], step, total); return m ? <img src={m.url} alt={m.alt_text} className="mx-auto max-h-72 rounded-3xl object-cover" /> : null; })()}
+            <p className="text-center font-display text-3xl font-bold leading-snug md:text-4xl" aria-live="polite">{a.instructions[step]}</p>
+          </div>
         )}
       </div>
 

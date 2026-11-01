@@ -8,6 +8,8 @@ import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { modo?: "cadastro" | "recuperar" } =>
@@ -36,6 +38,7 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [terms, setTerms] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
 
   useEffect(() => {
@@ -59,10 +62,11 @@ function AuthPage() {
       const parsed = schema.safeParse({ email, password });
       if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos"); return; }
       if (mode === "cadastro") {
+        if (!terms) { toast.error("Para criar a conta, aceite os Termos de Uso."); return; }
         const { data, error } = await supabase.auth.signUp({
           email: parsed.data.email,
           password: parsed.data.password,
-          options: { emailRedirectTo: window.location.origin + "/painel", data: { display_name: name.trim().slice(0, 80) } },
+          options: { emailRedirectTo: window.location.origin + "/painel", data: { display_name: name.trim().slice(0, 80), terms_accepted_at_signup: true } },
         });
         if (error) throw error;
         if (!data.session) {
@@ -116,6 +120,12 @@ function AuthPage() {
                   <Label htmlFor="password">Senha</Label>
                   <Input id="password" type="password" autoComplete={mode === "cadastro" ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} required />
                 </div>
+              )}
+              {mode === "cadastro" && (
+                <label className="flex items-start gap-2 text-sm">
+                  <Checkbox checked={terms} onCheckedChange={(c) => setTerms(!!c)} className="mt-0.5" aria-label="Aceito os Termos de Uso" />
+                  <span>Li e aceito os <Link to="/termos" target="_blank" className="font-semibold text-primary underline">Termos de Uso</Link> e estou ciente da <Link to="/privacidade" target="_blank" className="font-semibold text-primary underline">Política de Privacidade</Link>.</span>
+                </label>
               )}
               <Button type="submit" className="w-full rounded-full" size="lg" disabled={busy}>
                 {busy ? "Aguarde…" : mode === "entrar" ? "Entrar" : mode === "cadastro" ? "Criar conta" : "Enviar link"}
