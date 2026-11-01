@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 export const MEDIA_BUCKET = "activity-media";
 export const SIGNED_URL_SECONDS = 600;
 
-export type MediaItem = { id: string; storage_path: string | null; alt_text: string; step_index: number | null; sort_order: number; url?: string };
+export type MediaItem = { id: string; storage_path: string | null; alt_text: string; step_index: number | null; sort_order: number; url?: string | undefined };
 
 /** Image for a given step (0-based). Step images beyond the current number of steps are treated as general. */
 export function mediaForStep<T extends Pick<MediaItem, "step_index">>(items: T[], step: number, totalSteps: number): T | undefined {
@@ -32,7 +32,7 @@ export function useActivityMedia(activityId?: string) {
       if (!rows.length) return [];
       const { data: signed } = await supabase.storage.from(MEDIA_BUCKET).createSignedUrls(rows.map((r) => r.storage_path!), SIGNED_URL_SECONDS);
       const byPath = new Map((signed ?? []).filter((s) => s.signedUrl).map((s) => [s.path, s.signedUrl]));
-      return rows.map((r) => ({ ...r, url: byPath.get(r.storage_path!) })).filter((r) => r.url);
+      return rows.map((r) => ({ ...r, url: byPath.get(r.storage_path!) ?? undefined })).filter((r) => r.url);
     },
   });
 }
