@@ -64,6 +64,13 @@
       "when": 1793496259296,
       "tag": "0008_entrega_1_2_aceite_somente_leitura",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793577755378,
+      "tag": "0009_entrega_1_2_1_acabamento_seguranca",
+      "breakpoints": true
     }
   ]
 }

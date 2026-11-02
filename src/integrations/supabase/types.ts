@@ -110,38 +110,50 @@ export type Database = {
         Row: {
           activity_id: string
           alt_text: string
+          caption: string
           created_at: string
           external_url: string | null
           id: string
+          is_cover: boolean
           media_type: string
           rights_note: string
           sort_order: number
           step_index: number | null
           storage_path: string | null
+          video_id: string | null
+          video_provider: string | null
         }
         Insert: {
           activity_id: string
           alt_text?: string
+          caption?: string
           created_at?: string
           external_url?: string | null
           id?: string
+          is_cover?: boolean
           media_type: string
           rights_note?: string
           sort_order?: number
           step_index?: number | null
           storage_path?: string | null
+          video_id?: string | null
+          video_provider?: string | null
         }
         Update: {
           activity_id?: string
           alt_text?: string
+          caption?: string
           created_at?: string
           external_url?: string | null
           id?: string
+          is_cover?: boolean
           media_type?: string
           rights_note?: string
           sort_order?: number
           step_index?: number | null
           storage_path?: string | null
+          video_id?: string | null
+          video_provider?: string | null
         }
         Relationships: [
           {
@@ -699,7 +711,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      accept_current_terms: { Args: never; Returns: Json }
+      accept_current_terms:
+        | { Args: never; Returns: Json }
+        | { Args: { p_version: string }; Returns: Json }
+      admin_reorder_media: {
+        Args: { p_activity_id: string; p_ids: string[] }
+        Returns: undefined
+      }
       admin_save_activity: {
         Args: {
           p_data: Json
@@ -709,8 +727,13 @@ export type Database = {
         }
         Returns: string
       }
+      admin_set_media_cover: {
+        Args: { p_is_cover: boolean; p_media_id: string }
+        Returns: undefined
+      }
       admin_stats: { Args: never; Returns: Json }
       can_access_week: { Args: { _week_id: string }; Returns: boolean }
+      current_terms_version: { Args: never; Returns: string }
       has_accepted_current_terms: { Args: never; Returns: boolean }
       has_premium: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
