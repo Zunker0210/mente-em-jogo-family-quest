@@ -66,10 +66,14 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email: parsed.data.email,
           password: parsed.data.password,
-          options: { emailRedirectTo: window.location.origin + "/painel", data: { display_name: name.trim().slice(0, 80), terms_accepted_at_signup: true } },
+          options: { emailRedirectTo: window.location.origin + "/painel", data: { display_name: name.trim().slice(0, 80) } },
         });
         if (error) throw error;
-        if (!data.session) {
+        if (data.session) {
+          // Explicit checkbox just ticked: record it bound to the version shown now (server re-checks version).
+          const ver = await supabase.rpc("current_terms_version");
+          if (!ver.error && ver.data) await supabase.rpc("accept_current_terms", { p_version: ver.data as string });
+        } else {
           setSent("Conta criada! Enviamos um e-mail de confirmação. Clique no link para entrar.");
           return;
         }
