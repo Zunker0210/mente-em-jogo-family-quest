@@ -71,6 +71,13 @@
       "when": 1793577755378,
       "tag": "0009_entrega_1_2_1_acabamento_seguranca",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793671625952,
+      "tag": "0010_entrega_1_2_2_upload_somente_servidor",
+      "breakpoints": true
     }
   ]
 }
