@@ -35,15 +35,13 @@ export function AdminMedia({ activityId, steps }: { activityId: string; steps: s
     if (file.size > MAX_BYTES) { toast.error("A imagem deve ter até 5 MB."); return; }
     if (!alt.trim()) { toast.error("Descreva a imagem (texto alternativo)."); return; }
     setBusy(true);
-    const path = `${activityId}/${crypto.randomUUID()}.${ext}`;
-    const up = await supabase.storage.from(MEDIA_BUCKET).upload(path, file, { contentType: file.type });
-    if (up.error) { setBusy(false); toast.error("Falha no envio: " + up.error.message); return; }
-    const { error } = await supabase.from("activity_media").insert({
-      activity_id: activityId, media_type: "image", storage_path: path, alt_text: alt.trim().slice(0, 300),
-      caption: caption.trim().slice(0, 300), step_index: step === "" ? null : Number(step), sort_order: nextOrder,
-    });
-    if (error) { await supabase.storage.from(MEDIA_BUCKET).remove([path]); toast.error(error.message); }
-    else { toast.success("Imagem adicionada"); setFile(null); setAlt(""); setCaption(""); setStep(""); }
+    try {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      if (!detectImage(buf)) throw new Error("O arquivo não é uma imagem JPG, PNG ou WebP válida.");
+      let bin = ""; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+      await uploadFn({ data: { activityId, base64: btoa(bin), alt: alt.trim().slice(0, 300), caption: caption.trim().slice(0, 300), stepIndex: step === "" ? null : Number(step), sortOrder: nextOrder } });
+      toast.success("Imagem adicionada"); setFile(null); setAlt(""); setCaption(""); setStep("");
+    } catch (e) { toast.error((e as Error).message); }
     setBusy(false);
     refresh();
   }
