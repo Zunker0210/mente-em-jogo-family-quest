@@ -13,7 +13,7 @@ function makePng(w = 4, h = 4) {
 describe("detectImage", () => {
   it("aceita PNG íntegro", () => expect(detectImage(makePng(4, 4))).toMatchObject({ mime: "image/png", width: 4, height: 4 }));
   it("rejeita texto renomeado para .png", () => expect(detectImage(new TextEncoder().encode("<script>alert(1)</script>".repeat(5)))).toBeNull());
-  it("rejeita PNG com assinatura válida mas conteúdo corrompido", () => { const p = makePng(); p[20] ^= 0xff; expect(detectImage(p)).toBeNull(); });
+  it("rejeita PNG com assinatura válida mas conteúdo corrompido", () => { const p = makePng(); p[20] = (p[20] ?? 0) ^ 0xff; expect(detectImage(p)).toBeNull(); });
   it("rejeita PNG truncado", () => { const p = makePng(); expect(detectImage(p.slice(0, p.length - 12))).toBeNull(); });
   it("rejeita só o cabeçalho JPEG sem imagem", () => expect(detectImage(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0]))).toBeNull());
   it("rejeita RIFF que não é WebP", () => { const b = new Uint8Array(40); b.set(new TextEncoder().encode("RIFF"), 0); b.set(new TextEncoder().encode("WAVE"), 8); expect(detectImage(b)).toBeNull(); });
