@@ -5,6 +5,9 @@ import { ArrowDown, ArrowUp, Star, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { MEDIA_BUCKET, useActivityMedia, type MediaItem } from "@/lib/media";
 import { parseVideoUrl } from "@/lib/video";
+import { detectImage } from "@/lib/image-validate";
+import { uploadActivityImage } from "@/lib/media.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,6 +17,7 @@ const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png",
 
 export function AdminMedia({ activityId, steps }: { activityId: string; steps: string[] }) {
   const qc = useQueryClient();
+  const uploadFn = useServerFn(uploadActivityImage);
   const media = useActivityMedia(activityId);
   const images = media.data?.images ?? [];
   const videos = media.data?.videos ?? [];
