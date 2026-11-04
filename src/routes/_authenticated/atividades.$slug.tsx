@@ -53,7 +53,6 @@ function Page() {
       <Link to="/jornada/$numero" params={{ numero: String(a.weeks.levels.number) }} className="no-print inline-flex items-center gap-1 text-sm font-bold text-primary">
         <ArrowLeft className="h-4 w-4" /> Nível {a.weeks.levels.number} · {a.weeks.levels.title}
       </Link>
-      {cover && <img src={cover.url} alt={cover.alt_text} className="aspect-video w-full rounded-3xl object-cover" />}
       <header className="rounded-3xl bg-sky p-6 print:bg-transparent print:p-0">
         <p className="text-sm font-semibold text-muted-foreground">Nível {a.weeks.levels.number} · Semana {a.weeks.week_number} · Atividade {a.position}</p>
         <h1 className="mt-1 text-4xl font-extrabold">{a.title}</h1>
@@ -64,6 +63,12 @@ function Page() {
           {a.activity_skills.map((s) => s.skills && <span key={s.skills.key} className="rounded-full bg-accent px-3 py-1 text-accent-foreground">{s.skills.name}</span>)}
         </div>
       </header>
+      {cover?.url && (
+        <figure>
+          <ZoomableImage src={cover.url} alt={cover.alt_text} caption={cover.caption} lazy={false} className="rounded-3xl" imgClassName="max-h-[260px] w-auto sm:max-h-[340px]" />
+          {cover.caption && <figcaption className="mt-1 text-sm text-muted-foreground">{cover.caption}</figcaption>}
+        </figure>
+      )}
 
       <div className="no-print grid gap-3 sm:grid-cols-2">
         <Link to="/brincar/$slug" params={{ slug: a.slug }} className="flex items-center gap-3 rounded-3xl bg-mint p-5 text-mint-foreground transition hover:opacity-95">
@@ -101,11 +106,11 @@ function Page() {
           ))}
         </ol>
       </Block>
-      {(images.length > 0 || videos.length > 0) && (
+      {(gallery.length > 0 || videos.length > 0) && (
         <Block icon={Sparkles} title="Veja como fazer">
-          {images.length > 0 && <div className="grid gap-3 sm:grid-cols-2">
-            {[...generalMedia(images, a.instructions.length), ...images.filter((m) => m.step_index !== null && m.step_index < a.instructions.length)].map((m) => (
-              <figure key={m.id} className="break-inside-avoid"><img src={m.url} alt={m.alt_text} loading="lazy" className="aspect-video w-full rounded-2xl object-cover" /><figcaption className="mt-1 text-sm text-muted-foreground">{m.step_index !== null && m.step_index < a.instructions.length ? `Passo ${m.step_index + 1} · ` : ""}{m.caption || m.alt_text}</figcaption></figure>
+          {gallery.length > 0 && <div className="space-y-4">
+            {gallery.map((m) => (
+              <figure key={m.id} className="break-inside-avoid"><ZoomableImage src={m.url!} alt={m.alt_text} caption={m.caption} /><figcaption className="mt-1 text-sm text-muted-foreground">{m.step_index !== null && m.step_index < a.instructions.length ? `Passo ${m.step_index + 1} · ` : ""}{m.caption || m.alt_text}</figcaption></figure>
             ))}
           </div>}
           {videos.length > 0 && <div className="mt-3 space-y-3">{videos.map((v) => { const r = videoRef(v); return r ? <VideoDemo key={v.id} video={r} title={v.caption} /> : null; })}</div>}
