@@ -6,6 +6,7 @@ import { useSelectedChild } from "@/lib/children";
 import { personalizeActivity } from "@/lib/personalize";
 import { coverOf, generalMedia, mediaForStep, useActivityMedia, videoRef } from "@/lib/media";
 import { VideoDemo } from "@/components/video-demo";
+import { ZoomableImage } from "@/components/zoomable-image";
 import { useFavorites } from "@/lib/use-favorite";
 import { COMPLETION_LABEL } from "@/lib/rules";
 import { Loading, Empty, NeedChild } from "@/components/states";
@@ -45,6 +46,7 @@ function Page() {
   const images = media.data?.images ?? [];
   const videos = media.data?.videos ?? [];
   const cover = coverOf(images);
+  const gallery = [...generalMedia(images, a.instructions.length), ...images.filter((m) => m.step_index !== null && m.step_index < a.instructions.length)].filter((m) => m.id !== cover?.id && m.url);
   const fav = favorites.has(a.id);
   const history = (sessions.data ?? []).filter((s) => s.activity_id === a.id);
 
@@ -102,7 +104,7 @@ function Page() {
       <Block icon={ListChecks} title="Passo a passo">
         <ol className="space-y-3">
           {a.instructions.map((s, i) => (
-            <li key={i} className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span><div className="pt-0.5"><span>{s}</span>{(() => { const m = mediaForStep(images, i, a.instructions.length); return m ? <img src={m.url} alt={m.alt_text} loading="lazy" className="mt-2 max-h-64 rounded-2xl object-cover" /> : null; })()}</div></li>
+            <li key={i} className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span><div className="pt-0.5"><span>{s}</span>{(() => { const m = mediaForStep(images, i, a.instructions.length); return m ? <img src={m.url} alt={m.alt_text} loading="lazy" className="mt-2 h-auto max-h-64 max-w-full rounded-2xl object-contain" /> : null; })()}</div></li>
           ))}
         </ol>
       </Block>

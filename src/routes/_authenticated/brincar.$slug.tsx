@@ -65,7 +65,7 @@ function Page() {
           </div>
         ) : (
           <div className="space-y-5">
-            {(() => { const m = mediaForStep(media.data?.images ?? [], step, total); return m ? <img src={m.url} alt={m.alt_text} className="mx-auto max-h-72 rounded-3xl object-cover" /> : null; })()}
+            {(() => { const m = mediaForStep(media.data?.images ?? [], step, total); return m ? <img src={m.url} alt={m.alt_text} className="mx-auto h-auto max-h-80 max-w-full rounded-3xl object-contain" /> : null; })()}
             <p className="text-center font-display text-3xl font-bold leading-snug md:text-4xl" aria-live="polite">{a.instructions[step]}</p>
           </div>
         )}
