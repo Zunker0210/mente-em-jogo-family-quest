@@ -147,7 +147,7 @@ function MediaRow({ m, idx, total, StepSelect, steps, onMove, onCover, onUpdate,
   const isImage = m.media_type === "image";
   return (
     <li className="space-y-2 rounded-2xl border p-3">
-      {isImage ? <img src={m.url} alt={m.alt_text} className="aspect-video w-full rounded-xl object-cover" />
+      {isImage ? <img src={m.url} alt={m.alt_text} className="h-auto max-h-56 w-full rounded-xl bg-muted/40 object-contain" />
         : <div className="flex aspect-video items-center justify-center rounded-xl bg-muted text-sm font-semibold">Vídeo {m.video_provider === "youtube" ? "YouTube" : "Vimeo"} · {m.video_id}</div>}
       {m.is_cover && <span className="inline-block rounded-full bg-sun px-2 py-0.5 text-xs font-bold">Capa</span>}
       {isImage && <Input aria-label="Descrição para acessibilidade" value={alt} onChange={(e) => setAlt(e.target.value)} maxLength={300} />}
