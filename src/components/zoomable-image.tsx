@@ -11,7 +11,7 @@ export function ZoomableImage({ src, alt, caption, className = "", imgClassName 
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label={`Ampliar imagem: ${alt}`}
         className={`group relative block w-full overflow-hidden rounded-2xl bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${className}`}>
-        <img src={src} alt={alt} loading={lazy ? "lazy" : undefined} className={`mx-auto h-auto w-full object-contain ${imgClassName}`} />
+        <img src={src} alt={alt} loading={lazy ? "lazy" : undefined} className={`mx-auto h-auto max-w-full object-contain ${imgClassName || "w-full"}`} />
         <span className="no-print absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-xs font-bold shadow print:hidden">
           <ZoomIn className="h-4 w-4" /> Ampliar
         </span>
