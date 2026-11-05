@@ -1,0 +1,250 @@
+[
+  {
+    "id": "3f341b82-7696-4859-9071-4a81c6cdbecb",
+    "slug": "semana-9-posicao-1",
+    "position": 1,
+    "expected_updated_at": "2026-10-30T11:00:14.074986+00:00",
+    "skills": [
+      "atencao",
+      "raciocinio",
+      "linguagem"
+    ],
+    "data": {
+      "title": "Detetive das cores",
+      "duration_minutes": 10,
+      "recommended_development_stage": "Para crianças que já conseguem observar duas ou três peças e apontar semelhanças ou diferenças simples, com apoio do adulto. Não exige leitura nem saber nomear as cores.",
+      "description": "Hoje a criança será uma detetive das cores! Com três peças grandes à sua frente, ela vai observar, comparar e descobrir qual tem uma cor diferente. Uma brincadeira simples para explorar detalhes, conversar e fazer descobertas em família, sem pressa e sem competição.",
+      "objectives": "Praticar atenção visual e comparação, percebendo uma diferença de cor entre peças com a mesma forma e tamanho. Incentivar a criança a comunicar sua descoberta por gestos, apontando ou falando.",
+      "materials": [
+        "Três círculos grandes de papelão firme, com aproximadamente 12 a 15 cm de diâmetro: dois vermelhos e um azul, todos do mesmo tamanho e sem desenhos.",
+        "Mesa baixa ou tapete liso, com espaço para as três peças.",
+        "Opcional: outro trio de peças grandes, com duas de uma cor e uma de outra.",
+        "As peças devem ser preparadas pelo adulto, com bordas lisas e sem partes soltas."
+      ],
+      "preparation": "Escolha um lugar tranquilo e bem iluminado. Coloque os três círculos lado a lado, sem sobrepor: vermelho, azul e vermelho. Deixe outros brinquedos fora da área da brincadeira. Sente-se perto da criança e diga: “Hoje vamos investigar as cores!”.",
+      "instructions": [
+        "Convide a criança a olhar e tocar as três peças. Diga: “Vamos olhar uma de cada vez?”.",
+        "Aponte para as duas vermelhas e comente: “Estas duas têm a mesma cor”. Depois, mostre as três novamente.",
+        "Pergunte: “Qual peça tem uma cor diferente das outras duas?”. Espere a criança observar. Ela pode responder apontando, pegando a peça ou falando.",
+        "Se precisar de ajuda, aproxime uma peça vermelha da azul e pergunte: “Elas têm a mesma cor?”. Compare sem cobrar uma resposta imediata.",
+        "Ao identificar a azul, descreva a descoberta: “Você percebeu! Esta é azul, e as outras duas são vermelhas”. Não é preciso repetir os nomes das cores.",
+        "Troque as posições das peças à vista da criança e faça outra rodada. Varie a posição da azul para que a descoberta dependa da cor, não do lugar.",
+        "Faça de três a cinco rodadas, enquanto houver interesse. Encerre convidando a criança a mostrar ao adulto as duas peças da mesma cor."
+      ],
+      "text_example": "Coloque um círculo vermelho à esquerda, um azul no centro e outro vermelho à direita. Pergunte: “Qual tem uma cor diferente?”. Se a criança apontar para o azul, diga: “Você comparou as peças e encontrou a azul!”. Se apontar para uma vermelha, acolha: “Vamos olhar juntas estas duas?”. Aproxime as duas vermelhas e retome a comparação. Na próxima rodada, coloque a azul em outra posição.",
+      "simplified_variant": "Mostre apenas uma peça vermelha e uma azul, explorando que são diferentes. Depois, acrescente a segunda vermelha e ajude a encontrar o par da mesma cor. Volte ao desafio principal quando a criança estiver confortável.",
+      "extra_challenge": "Use quatro círculos do mesmo tamanho: três da mesma cor e um de outra. Peça que a criança encontre a peça diferente e mostre quais formam o grupo da mesma cor. Outra possibilidade é deixar a criança organizar um trio para o adulto investigar.",
+      "practical_tips": [
+        "Dê tempo para observar e aceite respostas por gestos.",
+        "Valorize o processo com frases como “Você olhou uma por uma!”.",
+        "Evite transformar a brincadeira em teste de nomes de cores.",
+        "Mude apenas a cor das peças; mantenha forma e tamanho iguais.",
+        "Se a comparação por cor não for acessível, adapte para dois círculos e um quadrado e passe a comparar formas.",
+        "Os dez minutos são uma referência: pare antes se houver cansaço ou perda de interesse."
+      ],
+      "safety_notes": "Acompanhe a brincadeira durante todo o tempo. Use peças grandes, firmes, limpas, sem grampos, pontas ou partes que se soltem. O adulto deve fazer os recortes e a preparação. Não use tampinhas, contas, botões ou outros objetos pequenos. Retire peças danificadas ou levadas à boca.",
+      "pedagogical_notes": "O adulto pode mostrar a etapa de comparação da galeria, pedir que a criança aponte a peça diferente e depois realizar a brincadeira com as peças físicas. Não exige interação automática, aplicativo adicional ou tempo de resposta. O vídeo serve de demonstração para o responsável; a criança não precisa assistir para participar."
+    }
+  },
+  {
+    "id": "1cf50c64-17b0-44af-afb7-27f9cad89f2b",
+    "slug": "semana-9-posicao-2",
+    "position": 2,
+    "expected_updated_at": "2026-10-30T11:00:14.074986+00:00",
+    "skills": [
+      "atencao",
+      "espacial",
+      "raciocinio",
+      "linguagem"
+    ],
+    "data": {
+      "title": "Detetive das formas",
+      "duration_minutes": 10,
+      "recommended_development_stage": "Para crianças que conseguem observar duas ou três peças e comparar características simples com apoio do adulto. Não exige leitura nem conhecer os nomes das formas.",
+      "description": "A missão de hoje é descobrir uma diferença no formato das peças! A criança observa dois círculos e um quadrado, todos da mesma cor, explora seus contornos e mostra qual tem uma forma diferente. Depois, troca as peças de lugar e faz uma nova descoberta com o adulto.",
+      "objectives": "Praticar atenção visual, comparação e percepção de contornos, identificando uma diferença de forma entre peças da mesma cor. Incentivar a comunicação da descoberta por gestos, apontando ou falando.",
+      "materials": [
+        "Dois círculos grandes de papelão firme, com aproximadamente 15 cm de diâmetro.",
+        "Um quadrado de papelão firme, com aproximadamente 15 cm de lado.",
+        "Todas as peças na mesma cor azul, sem desenhos, com espessura semelhante e bordas lisas.",
+        "Uma mesa baixa ou tapete liso.",
+        "O adulto deve preparar as peças antes da brincadeira. Não é necessário comprar materiais específicos."
+      ],
+      "preparation": "Escolha um local tranquilo e iluminado. Disponha as três peças lado a lado, sem sobrepor: círculo, quadrado e círculo. Retire outros objetos da área da brincadeira. Convide: “Hoje somos detetives das formas. Vamos descobrir olhando e tocando!”.",
+      "instructions": [
+        "Deixe a criança observar e tocar as peças. Com o dedo, demonstre como acompanhar devagar o contorno de um círculo e depois o do quadrado.",
+        "Aproxime os dois círculos e diga: “Estas duas peças têm a mesma forma”. Devolva as peças à organização inicial.",
+        "Pergunte: “Qual peça tem uma forma diferente das outras duas?”. Espere, sem apontar a resposta. A criança pode indicar com o dedo, pegar a peça ou falar.",
+        "Se houver dúvida, coloque um círculo ao lado do quadrado e explore os contornos: “Esta dá uma volta redondinha. Nesta, o dedo segue reto e muda de direção nos cantinhos”.",
+        "Ao encontrar o quadrado, descreva: “Você descobriu o quadrado! As outras duas peças são círculos”. Aceite a descoberta sem exigir que a criança repita os nomes.",
+        "Troque a posição das peças à vista da criança e repita. Em uma rodada, coloque o quadrado na ponta. Em outra, peça que ela junte as duas peças da mesma forma.",
+        "Após três a cinco rodadas, ou antes se perder o interesse, convide a criança a preparar um desafio para o adulto e encerrem juntos."
+      ],
+      "text_example": "Coloque um círculo à esquerda, um quadrado no centro e outro círculo à direita, todos azuis. Pergunte: “Qual tem uma forma diferente?”. Quando a criança apontar o quadrado, diga: “Você olhou os contornos e encontrou uma diferença!”. Se escolher um círculo, responda: “Vamos comparar este com o outro?”. Aproxime os dois círculos e depois compare um deles com o quadrado. Na rodada seguinte, mude o quadrado de posição.",
+      "simplified_variant": "Comece somente com um círculo e um quadrado. Explore os dois contornos sem fazer perguntas de acerto. Depois, acrescente o segundo círculo e peça ajuda para juntar as duas peças da mesma forma. Retome a busca pela diferente quando a criança estiver confortável.",
+      "extra_challenge": "Acrescente um terceiro círculo azul e procure o quadrado entre quatro peças. Em outro trio, use dois quadrados e um círculo, todos azuis: agora o círculo será a peça diferente. Explique que a resposta depende das peças de cada rodada.",
+      "practical_tips": [
+        "Mantenha a cor igual para que a comparação se concentre na forma.",
+        "Dê tempo para a criança olhar e explorar os contornos.",
+        "Use “igual” e “diferente” para descrever as peças, sem chamar a peça diferente de errada.",
+        "Valorize a observação: “Você comparou com cuidado!”.",
+        "Aceite respostas por gestos.",
+        "Se a criança preferir apenas juntar os pares ou explorar as peças, acompanhe esse interesse.",
+        "Dez minutos são uma referência, não uma meta obrigatória."
+      ],
+      "safety_notes": "O adulto deve recortar e preparar todo o material. Use peças grandes, firmes e limpas, com bordas suaves e sem grampos, farpas ou partes soltas. Os cantos do quadrado não devem estar pontiagudos ou rígidos a ponto de machucar. Acompanhe toda a brincadeira e retire peças danificadas ou levadas à boca. Não substitua por objetos pequenos.",
+      "pedagogical_notes": "O responsável pode mostrar a etapa de comparação da galeria e convidar a criança a apontar a forma diferente. Depois, façam a mesma descoberta com peças físicas. O vídeo é uma demonstração para o adulto; a atividade não exige tela, aplicativo adicional ou resposta automática."
+    }
+  },
+  {
+    "id": "2ec1f344-2a18-426f-bca6-a2ae68b2ff22",
+    "slug": "semana-9-posicao-3",
+    "position": 3,
+    "expected_updated_at": "2026-10-30T11:00:14.074986+00:00",
+    "skills": [
+      "atencao",
+      "espacial",
+      "raciocinio",
+      "linguagem"
+    ],
+    "data": {
+      "title": "Detetive dos tamanhos",
+      "duration_minutes": 10,
+      "recommended_development_stage": "Para crianças que conseguem observar duas ou três peças e comparar diferenças visuais simples com apoio do adulto. Não exige leitura, contagem ou saber dizer “maior” e “menor”.",
+      "description": "A investigação de hoje é sobre tamanhos! A criança observa três círculos da mesma cor, sendo dois iguais e um menor, e descobre qual tem um tamanho diferente. Ela pode aproximar as peças, explorar seus contornos e apontar sua descoberta. Depois, muda a posição das peças para investigar novamente.",
+      "objectives": "Praticar atenção visual e comparação de tamanhos, reconhecendo semelhanças e diferenças entre peças da mesma forma e cor. Explorar as relações de maior, menor e mesmo tamanho em uma brincadeira concreta.",
+      "materials": [
+        "Dois círculos de papelão firme com aproximadamente 16 cm de diâmetro.",
+        "Um círculo de papelão firme com aproximadamente 10 cm de diâmetro.",
+        "Todos da mesma cor azul, sem desenhos e com espessura semelhante.",
+        "Mesa baixa ou tapete liso.",
+        "Opcional, para a variação: mais um círculo de 10 cm.",
+        "Mesmo a peça menor deve ser grande e segura para manusear. O adulto prepara os recortes previamente."
+      ],
+      "preparation": "Escolha um ambiente tranquilo e iluminado. Coloque as peças lado a lado na mesma superfície, sem sobreposição: círculo maior, círculo menor e círculo maior. Deixe todas a uma distância semelhante da criança para facilitar a comparação. Convide: “Hoje vamos investigar os tamanhos!”.",
+      "instructions": [
+        "Deixe a criança observar e tocar as três peças. Comente: “Todas são redondas e azuis. Vamos olhar os tamanhos?”.",
+        "Aproxime os dois círculos maiores e mostre: “Estes dois têm o mesmo tamanho”. Recoloque as peças na disposição inicial.",
+        "Pergunte: “Qual tem um tamanho diferente das outras duas?”. Espere a criança olhar. Ela pode apontar, pegar a peça ou responder falando.",
+        "Se precisar de ajuda, aproxime o círculo menor de um maior. Com a criança, coloque o menor sobre o maior e observe a borda que sobra. Separe novamente as peças antes de retomar a pergunta.",
+        "Ao identificar o menor, diga: “Você percebeu! Este é menor, e os outros dois são maiores e têm o mesmo tamanho”. Não exija que repita as palavras.",
+        "Troque as peças de lugar à vista da criança. Coloque o menor em uma das pontas e pergunte novamente. Em outra rodada, peça que junte os dois círculos do mesmo tamanho.",
+        "Faça de três a cinco rodadas, enquanto houver interesse. Para encerrar, deixe a criança organizar as peças e convidar o adulto a descobrir a diferença."
+      ],
+      "text_example": "Disponha dois círculos azuis de 16 cm, um de cada lado, e um círculo azul de 10 cm no centro. Pergunte: “Qual tem um tamanho diferente?”. Se a criança apontar o do centro, diga: “Você comparou e encontrou o menor!”. Se apontar outro, acolha: “Vamos aproximar estes dois para olhar?”. Compare o menor com um maior sem tratar a tentativa como erro. Na rodada seguinte, coloque o menor na ponta para que a resposta dependa da comparação, não do lugar.",
+      "simplified_variant": "Comece com apenas dois círculos, um de cada tamanho. Explore juntos, colocando um ao lado do outro e depois o menor sobre o maior. Mostre a borda que sobra e use “maior” e “menor” enquanto aponta. Acrescente o terceiro círculo quando a criança estiver confortável.",
+      "extra_challenge": "Use dois círculos de 10 cm e um de 16 cm. Agora a peça diferente será a maior. Pergunte novamente qual tem tamanho diferente e compare com a criança. Alterne os trios entre rodadas para mostrar que a resposta depende das peças apresentadas. Mantenha a mesma cor e forma.",
+      "practical_tips": [
+        "Use diferenças de tamanho bem visíveis.",
+        "Não mude a cor nem a forma durante esta atividade.",
+        "Dê tempo para observar e permita aproximar as peças.",
+        "Valorize a comparação: “Você colocou uma ao lado da outra para descobrir!”.",
+        "Evite associar “maior” a melhor ou “menor” a pior.",
+        "Aceite gestos e não exija respostas verbais.",
+        "Se a criança preferir empilhar ou formar pares, acompanhe e retome a proposta com naturalidade.",
+        "Os dez minutos são uma referência, não uma obrigação."
+      ],
+      "safety_notes": "O adulto deve recortar e preparar as peças. Use papelão firme e limpo, com bordas suaves, sem grampos, farpas ou partes soltas. Acompanhe toda a brincadeira. Não use moedas, botões, tampinhas ou outras peças pequenas para representar tamanhos. Retire peças danificadas ou levadas à boca. “Menor” indica apenas a comparação entre os círculos; todas as peças devem ser grandes para manusear.",
+      "pedagogical_notes": "O responsável pode mostrar a etapa de comparação da galeria e convidar a criança a apontar o círculo de tamanho diferente. Em seguida, faça a brincadeira com peças físicas para que ela possa aproximar e sobrepor os círculos. O vídeo demonstra a atividade ao adulto; a criança não precisa assistir para participar."
+    }
+  },
+  {
+    "id": "165d5897-7220-421c-b9e6-5f6d31990582",
+    "slug": "semana-9-posicao-4",
+    "position": 4,
+    "expected_updated_at": "2026-10-30T11:00:14.074986+00:00",
+    "skills": [
+      "atencao",
+      "raciocinio",
+      "linguagem"
+    ],
+    "data": {
+      "title": "Detetive dos detalhes",
+      "duration_minutes": 10,
+      "recommended_development_stage": "Para crianças que conseguem observar duas imagens simples lado a lado e explorar seus detalhes com ajuda do adulto. Não exige leitura, contagem ou respostas faladas.",
+      "description": "Duas casinhas parecem iguais, mas há um detalhe diferente! A criança olha os desenhos lado a lado, compara suas partes e descobre uma janela que aparece em apenas uma delas. Uma investigação tranquila para praticar a observação e compartilhar descobertas em família.",
+      "objectives": "Praticar atenção visual e comparação de detalhes, identificando a presença ou ausência de um elemento em duas imagens semelhantes. Incentivar a criança a mostrar ou explicar sua descoberta.",
+      "materials": [
+        "Duas folhas ou cartões grandes, com aproximadamente 20 × 25 cm.",
+        "Dois desenhos iguais de uma casa: parede amarela, telhado triangular vermelho e porta retangular azul.",
+        "Em apenas um desenho, acrescentar uma janela redonda azul acima da porta.",
+        "Mesa baixa ou tapete liso.",
+        "O adulto prepara os desenhos. Pode copiar o mesmo molde para manter tamanho, posição e cores iguais. A janela deve ser grande e fácil de perceber. Não é necessário imprimir ou comprar materiais."
+      ],
+      "preparation": "Prepare as duas casas usando o mesmo molde. Confira se a única diferença é a janela. Coloque os cartões lado a lado, orientados da mesma maneira e bem iluminados. Deixe ambos visíveis durante toda a brincadeira. Convide: “Estas casinhas se parecem. Vamos investigar os detalhes?”.",
+      "instructions": [
+        "Dê tempo para a criança observar as duas casas. Deixe que aponte e comente o que perceber.",
+        "Mostre uma semelhança: “As duas têm telhado vermelho”. Convide a criança a localizar as portas nas duas imagens.",
+        "Pergunte: “O que aparece em uma casinha e não aparece na outra?”. Espere, sem apontar a janela imediatamente.",
+        "Se precisar de ajuda, compare uma região de cada vez: primeiro o telhado, depois a porta e a parede acima dela. Pergunte: “E aqui, está igual?”.",
+        "Quando a criança indicar a janela, descreva: “Você encontrou! Nesta casinha há uma janela; na outra, não”. Aceite a resposta por gesto.",
+        "Troque os cartões de lado à vista da criança e peça que mostre novamente a casa com janela. Não esconda as imagens nem transforme a tarefa em jogo de memória.",
+        "Para encerrar, convide a criança a mostrar uma coisa igual nas duas casas e o detalhe diferente. Se desejar repetir, use um novo par com uma única diferença bem visível."
+      ],
+      "text_example": "A casa da esquerda tem parede amarela, telhado vermelho e porta azul. A da direita tem os mesmos elementos, mais uma janela redonda azul. Pergunte: “Qual detalhe aparece só em uma?”. Se a criança apontar a janela, diga: “Você observou a parede e descobriu a janela!”. Se apontar o telhado, acolha: “Você encontrou o telhado. Vamos olhar o telhado da outra casa também?”. Compare sem pressa e depois procurem outra parte.",
+      "simplified_variant": "Mostre diretamente a região acima da porta nas duas casas e pergunte: “Onde está a janela?”. Aponte alternadamente a mesma região em cada imagem. Se necessário, amplie ainda mais a janela no desenho.",
+      "extra_challenge": "Prepare um novo par de casas com duas diferenças claras, como uma janela presente em apenas uma e portas de cores diferentes. Avise que existem dois detalhes para descobrir e procurem um por vez. Volte a uma única diferença se houver dificuldade.",
+      "practical_tips": [
+        "Mantenha os dois desenhos à vista.",
+        "Use imagens simples, sem paisagens ou detalhes decorativos que distraiam.",
+        "Comece por uma semelhança para mostrar como comparar.",
+        "Evite dizer que uma casa está errada ou incompleta: são apenas desenhos diferentes.",
+        "Valorize a observação: “Você olhou cada pedacinho!”.",
+        "Não cobre velocidade, nomes das formas ou frases completas.",
+        "Encerre antes dos dez minutos se a criança perder o interesse."
+      ],
+      "safety_notes": "O adulto deve preparar os recortes e desenhos. Use cartões grandes, limpos, com bordas suaves e sem grampos. Não acrescente janelas com botões ou outras peças pequenas soltas. Se a criança participar desenhando, ofereça materiais adequados à idade e acompanhe. Retire papéis rasgados ou levados à boca.",
+      "pedagogical_notes": "Mostre a etapa de comparação da galeria e convide a criança a apontar o detalhe diferente. Depois, façam a brincadeira com os desenhos físicos. O vídeo é uma demonstração para o responsável; a criança pode participar sem assistir e sem usar telas."
+    }
+  },
+  {
+    "id": "d8f71e93-35a8-490a-9157-410fab3dc054",
+    "slug": "semana-9-posicao-5",
+    "position": 5,
+    "expected_updated_at": "2026-10-30T11:00:14.074986+00:00",
+    "skills": [
+      "atencao",
+      "padroes",
+      "raciocinio",
+      "linguagem"
+    ],
+    "data": {
+      "title": "Encontre o par exato",
+      "duration_minutes": 10,
+      "recommended_development_stage": "Para crianças que já comparam cores e formas separadamente e podem explorar essas duas características juntas com apoio do adulto. Não exige leitura nem saber nomear cores e formas.",
+      "description": "A missão é encontrar uma peça que combine com o modelo na cor e na forma! A criança observa um círculo vermelho e procura seu par entre três opções. Com o modelo sempre à vista, compara uma peça de cada vez e aproxima as duas para conferir a descoberta.",
+      "objectives": "Praticar comparação visual considerando simultaneamente cor e forma. Explorar a diferença entre uma correspondência parcial e uma peça que combina nas duas características, comunicando a escolha por gestos ou fala.",
+      "materials": [
+        "Dois círculos vermelhos iguais, com aproximadamente 15 cm de diâmetro.",
+        "Um círculo azul com o mesmo diâmetro.",
+        "Um quadrado vermelho com aproximadamente 15 cm de lado.",
+        "Todas as peças de papelão firme, sem desenhos, com espessura semelhante e bordas suaves.",
+        "Mesa baixa ou tapete liso.",
+        "O adulto prepara as quatro peças. Os dois círculos vermelhos devem ter exatamente a mesma cor e tamanho."
+      ],
+      "preparation": "Separe um círculo vermelho como modelo e coloque-o um pouco acima das outras peças, sem afastá-lo demais. Abaixo, organize três opções lado a lado: círculo azul, quadrado vermelho e outro círculo vermelho. Deixe tudo visível e ao alcance da criança. Diga: “Vamos encontrar uma peça que combine com esta?”.",
+      "instructions": [
+        "Apresente o círculo vermelho usado como modelo. Deixe a criança tocar e observar. Diga: “Ele é vermelho e redondo”.",
+        "Mostre as três opções e pergunte: “Qual tem a mesma cor e a mesma forma deste?”. Mantenha o modelo à vista, sem apontar a resposta.",
+        "Espere a criança comparar. Ela pode apontar, pegar uma peça ou aproximá-la do modelo.",
+        "Se escolher o círculo azul, diga: “Os dois são redondos. Vamos olhar as cores?”. Se escolher o quadrado vermelho, diga: “A cor combina. E a forma?”. Reconheça a semelhança percebida e ajude a comparar a outra característica.",
+        "Ao escolher o círculo vermelho, aproxime as duas peças e confira: “Mesma cor e mesma forma! Você encontrou o par”. Não exija que a criança repita as palavras.",
+        "Reorganize as três opções à vista da criança e repita, mantendo o modelo. Faça de três a cinco rodadas, enquanto houver interesse.",
+        "Para encerrar, deixe a criança colocar os dois círculos vermelhos juntos e mostrar o par ao adulto. Se desejar, troquem os papéis: a criança organiza e o adulto procura."
+      ],
+      "text_example": "O modelo é um círculo vermelho. As opções são um círculo azul, um quadrado vermelho e outro círculo vermelho. Se a criança escolher o quadrado, diga: “Você percebeu que ele também é vermelho! Agora vamos olhar os contornos”. Compare o quadrado com o modelo e depois aproxime o outro círculo vermelho. Convide a criança a conferir as duas características, sem tratar a primeira escolha como fracasso.",
+      "simplified_variant": "Apresente o modelo e apenas duas opções: o círculo vermelho e o círculo azul. Assim, a forma fica igual e a criança compara somente a cor. Depois, experimente o círculo vermelho e o quadrado vermelho, comparando somente a forma. Reúna as três opções quando houver conforto.",
+      "extra_challenge": "Acrescente um segundo quadrado vermelho igual ao primeiro. Use um quadrado como modelo e ofereça o outro quadrado vermelho, um círculo vermelho e o círculo azul. Agora o par correto é o quadrado. Mantenha o novo modelo visível e mude sua escolha entre rodadas, nunca durante a comparação da criança.",
+      "practical_tips": [
+        "Esta atividade reúne comparações praticadas nos dias anteriores, mas a criança pode precisar voltar a uma característica por vez.",
+        "Mostre o que ela percebeu corretamente antes de explorar o que falta comparar.",
+        "Use peças de tamanho semelhante e mantenha os pares idênticos.",
+        "Não esconda o modelo, não vire as peças e não cobre memorização.",
+        "Se distinguir as cores não for acessível, faça uma versão apenas com formas ou desenhos contrastantes, sem insistir na regra de duas características.",
+        "Valorize a exploração e encerre quando houver cansaço."
+      ],
+      "safety_notes": "O adulto deve preparar os recortes. Use peças grandes, limpas, firmes, com bordas suaves e sem grampos, farpas ou partes soltas. Suavize os cantos do quadrado sem descaracterizar a forma. Acompanhe a brincadeira e não use tampinhas, botões ou outras peças pequenas. Retire qualquer material danificado ou levado à boca.",
+      "pedagogical_notes": "O adulto pode mostrar a etapa de comparação da galeria e pedir que a criança aponte a opção que combina com o modelo. Depois, use as peças físicas para permitir aproximar e conferir o par. Não exige tela, aplicativo adicional ou resposta automática. O vídeo demonstra a brincadeira para o responsável."
+    }
+  }
+]
