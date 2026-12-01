@@ -78,6 +78,13 @@
       "when": 1793671625952,
       "tag": "0010_entrega_1_2_2_upload_somente_servidor",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796130415937,
+      "tag": "0011_activity_media_read_explicit_access",
+      "breakpoints": true
     }
   ]
 }
