@@ -27,6 +27,7 @@ import { Route as AuthenticatedFilhosRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminConteudoRouteImport } from './routes/_authenticated/admin.conteudo'
+import { Route as AuthenticatedAdminImportarImagensRouteImport } from './routes/_authenticated/admin.importar-imagens'
 import { Route as AuthenticatedAdminNiveisRouteImport } from './routes/_authenticated/admin.niveis'
 import { Route as AuthenticatedAtividadesSlugRouteImport } from './routes/_authenticated/atividades.$slug'
 import { Route as AuthenticatedBrincarSlugRouteImport } from './routes/_authenticated/brincar.$slug'
@@ -126,6 +127,12 @@ const AuthenticatedAdminConteudoRoute =
     path: '/conteudo',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminImportarImagensRoute =
+  AuthenticatedAdminImportarImagensRouteImport.update({
+    id: '/importar-imagens',
+    path: '/importar-imagens',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminNiveisRoute =
   AuthenticatedAdminNiveisRouteImport.update({
     id: '/niveis',
@@ -186,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/filhos': typeof AuthenticatedFilhosRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/admin/importar-imagens': typeof AuthenticatedAdminImportarImagensRoute
   '/admin/niveis': typeof AuthenticatedAdminNiveisRoute
   '/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
@@ -211,6 +219,7 @@ export interface FileRoutesByTo {
   '/filhos': typeof AuthenticatedFilhosRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/admin/importar-imagens': typeof AuthenticatedAdminImportarImagensRoute
   '/admin/niveis': typeof AuthenticatedAdminNiveisRoute
   '/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
@@ -239,6 +248,7 @@ export interface FileRoutesById {
   '/_authenticated/filhos': typeof AuthenticatedFilhosRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/_authenticated/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/_authenticated/admin/importar-imagens': typeof AuthenticatedAdminImportarImagensRoute
   '/_authenticated/admin/niveis': typeof AuthenticatedAdminNiveisRoute
   '/_authenticated/atividades/$slug': typeof AuthenticatedAtividadesSlugRoute
   '/_authenticated/brincar/$slug': typeof AuthenticatedBrincarSlugRoute
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/filhos'
     | '/painel'
     | '/admin/conteudo'
+    | '/admin/importar-imagens'
     | '/admin/niveis'
     | '/atividades/$slug'
     | '/brincar/$slug'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/filhos'
     | '/painel'
     | '/admin/conteudo'
+    | '/admin/importar-imagens'
     | '/admin/niveis'
     | '/atividades/$slug'
     | '/brincar/$slug'
@@ -319,6 +331,7 @@ export interface FileRouteTypes {
     | '/_authenticated/filhos'
     | '/_authenticated/painel'
     | '/_authenticated/admin/conteudo'
+    | '/_authenticated/admin/importar-imagens'
     | '/_authenticated/admin/niveis'
     | '/_authenticated/atividades/$slug'
     | '/_authenticated/brincar/$slug'
@@ -468,6 +481,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminConteudoRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/importar-imagens': {
+      id: '/_authenticated/admin/importar-imagens'
+      path: '/importar-imagens'
+      fullPath: '/admin/importar-imagens'
+      preLoaderRoute: typeof AuthenticatedAdminImportarImagensRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/niveis': {
       id: '/_authenticated/admin/niveis'
       path: '/niveis'
@@ -522,6 +542,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminConteudoRoute: typeof AuthenticatedAdminConteudoRoute
+  AuthenticatedAdminImportarImagensRoute: typeof AuthenticatedAdminImportarImagensRoute
   AuthenticatedAdminNiveisRoute: typeof AuthenticatedAdminNiveisRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminAtividadesIdRoute: typeof AuthenticatedAdminAtividadesIdRoute
@@ -530,6 +551,8 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminConteudoRoute: AuthenticatedAdminConteudoRoute,
+  AuthenticatedAdminImportarImagensRoute:
+    AuthenticatedAdminImportarImagensRoute,
   AuthenticatedAdminNiveisRoute: AuthenticatedAdminNiveisRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminAtividadesIdRoute: AuthenticatedAdminAtividadesIdRoute,

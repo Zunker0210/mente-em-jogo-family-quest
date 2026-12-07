@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { detectImage } from "@/lib/image-validate";
+import { setCoverOrRollback } from "@/lib/image-import";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -16,6 +17,7 @@ export const uploadActivityImage = createServerFn({ method: "POST" })
     caption: z.string().trim().max(300).default(""),
     stepIndex: z.number().int().min(0).max(50).nullable(),
     sortOrder: z.number().int().min(0).max(30000),
+    asCover: z.boolean().default(false),
   }).parse(d))
   .handler(async ({ data, context }) => {
     const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
@@ -33,10 +35,28 @@ export const uploadActivityImage = createServerFn({ method: "POST" })
     const path = `${data.activityId}/${crypto.randomUUID()}.${kind.ext}`;
     const up = await supabaseAdmin.storage.from("activity-media").upload(path, bytes, { contentType: kind.mime, upsert: false });
     if (up.error) throw new Error("Falha no envio da imagem");
-    const { error } = await context.supabase.from("activity_media").insert({
+    const { data: row, error } = await context.supabase.from("activity_media").insert({
       activity_id: data.activityId, media_type: "image", storage_path: path, alt_text: data.alt,
       caption: data.caption, step_index: data.stepIndex, sort_order: data.sortOrder,
+    }).select("id").single();
+    if (error || !row) { await supabaseAdmin.storage.from("activity-media").remove([path]); throw new Error(error?.message ?? "Falha ao registrar a imagem"); }
+    const meta = { id: row.id, path, mime: kind.mime, width: kind.width, height: kind.height };
+    if (!data.asCover) return { ok: true as const, ...meta };
+    // Capa: só conta como enviada depois de marcada; se a marcação falhar, a imagem é desfeita
+    // (o chamador já foi conferido como administrador, então a limpeza não depende da sessão dele).
+    const res = await setCoverOrRollback({
+      setCover: async () => {
+        const r = await context.supabase.rpc("admin_set_media_cover", { p_media_id: row.id, p_is_cover: true });
+        if (r.error) throw new Error(r.error.message);
+      },
+      removeRow: async () => {
+        const r = await supabaseAdmin.from("activity_media").delete().eq("id", row.id).eq("is_cover", false);
+        if (r.error) throw new Error(r.error.message);
+      },
+      removeFile: async () => {
+        const r = await supabaseAdmin.storage.from("activity-media").remove([path]);
+        if (r.error) throw new Error(r.error.message);
+      },
     });
-    if (error) { await supabaseAdmin.storage.from("activity-media").remove([path]); throw new Error(error.message); }
-    return { path, mime: kind.mime, width: kind.width, height: kind.height };
+    return res.ok ? { ok: true as const, ...meta } : { ok: false as const, cleaned: res.cleaned };
   });

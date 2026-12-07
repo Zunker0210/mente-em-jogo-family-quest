@@ -10,6 +10,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 const TABS = [
   { to: "/admin", label: "Visão geral", exact: true },
   { to: "/admin/atividades", label: "Atividades" },
+  { to: "/admin/importar-imagens", label: "Importar imagens" },
   { to: "/admin/niveis", label: "Níveis e semanas" },
   { to: "/admin/conteudo", label: "Conteúdo institucional" },
 ] as const;
