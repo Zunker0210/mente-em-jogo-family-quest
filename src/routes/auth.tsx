@@ -71,8 +71,9 @@ function AuthPage() {
         if (error) throw error;
         if (data.session) {
           // Explicit checkbox just ticked: record it bound to the version shown now (server re-checks version).
-          const ver = await supabase.rpc("current_terms_version");
-          if (!ver.error && ver.data) await supabase.rpc("accept_current_terms", { p_version: ver.data as string });
+          const [ver, priv] = await Promise.all([supabase.rpc("current_terms_version"), supabase.rpc("current_privacy_version")]);
+          if (!ver.error && ver.data && !priv.error)
+            await supabase.rpc("accept_current_terms", { p_version: ver.data, ...(priv.data ? { p_privacy_version: priv.data } : {}) });
         } else {
           setSent("Conta criada! Enviamos um e-mail de confirmação. Clique no link para entrar.");
           return;

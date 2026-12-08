@@ -5,7 +5,10 @@ import { toast } from "sonner";
 import { ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { skillsQuery } from "@/lib/content";
-import { canPublishActivity, slugify } from "@/lib/rules";
+import { canPublishActivity, publishWarning, slugify } from "@/lib/rules";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Loading } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,6 +56,7 @@ function Page() {
   });
   const [f, setF] = useState<F>(blank);
   const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState<string | null>(null);
 
   useEffect(() => {
     const a = act.data;
@@ -68,7 +72,7 @@ function Page() {
 
   const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
-  async function save() {
+  async function save(confirmed = false) {
     if (!f.title.trim() || !f.week_id) { toast.error("Informe título e semana."); return; }
     const row = {
       week_id: f.week_id, position: Number(f.position), title: f.title.trim(), slug: f.slug.trim() || slugify(f.title),
@@ -78,6 +82,13 @@ function Page() {
       simplified_variant: f.simplified_variant, extra_challenge: f.extra_challenge, safety_notes: f.safety_notes, status: f.status, sort_order: Number(f.position),
     };
     if (row.status === "published" && !canPublishActivity(row)) { toast.error("Para publicar, preencha descrição, objetivo, materiais e passo a passo."); return; }
+    // Changing to "published" without cover or video only asks for confirmation; it is never blocked.
+    if (row.status === "published" && act.data?.status !== "published" && !confirmed) {
+      const media = isNew ? { data: [], error: null } : await supabase.from("activity_media").select("is_cover, media_type").eq("activity_id", id);
+      if (media.error) { toast.error("Não foi possível conferir capa e vídeo. Tente novamente."); return; }
+      const warning = publishWarning(media.data);
+      if (warning) { setConfirm(warning); return; }
+    }
     setBusy(true);
     const { error, data: aid } = await supabase.rpc("admin_save_activity", {
       p_id: isNew ? null : id,
@@ -149,9 +160,21 @@ function Page() {
           <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>
           <SelectContent>{Object.entries(STATUS_LABEL).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
         </Select>
-        <Button className="rounded-full" onClick={save} disabled={busy}>{busy ? "Salvando…" : "Salvar"}</Button>
+        <Button className="rounded-full" onClick={() => save()} disabled={busy}>{busy ? "Salvando…" : "Salvar"}</Button>
         {!isNew && f.status === "published" && <Button asChild variant="outline" className="rounded-full"><Link to="/atividades/$slug" params={{ slug: f.slug }}>Ver como responsável</Link></Button>}
       </div>
+      <AlertDialog open={confirm !== null} onOpenChange={(o) => { if (!o) setConfirm(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Publicar atividade incompleta?</AlertDialogTitle>
+            <AlertDialogDescription>{confirm}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setConfirm(null); void save(true); }}>Continuar</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

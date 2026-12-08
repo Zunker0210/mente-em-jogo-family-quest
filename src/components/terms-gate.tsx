@@ -8,17 +8,24 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Logo } from "@/components/logo";
 import { Loading } from "@/components/states";
 
-/** Requires explicit acceptance of the current Terms version. Errors never count as accepted. */
+/** Requires explicit acceptance of the current Terms and Privacy versions. Errors never count as accepted. */
 export function TermsGate({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
   const status = useQuery({
     queryKey: ["terms-accepted"],
     retry: 2,
+    // A new Terms or Privacy version published while the app is open reopens the gate.
+    refetchOnWindowFocus: true,
     queryFn: async () => {
-      const [acc, ver] = await Promise.all([supabase.rpc("has_accepted_current_terms"), supabase.rpc("current_terms_version")]);
+      const [acc, ver, priv] = await Promise.all([
+        supabase.rpc("has_accepted_current_terms"),
+        supabase.rpc("current_terms_version"),
+        supabase.rpc("current_privacy_version"),
+      ]);
       if (acc.error) throw acc.error;
       if (ver.error) throw ver.error;
-      return { accepted: !!acc.data, version: (ver.data as string | null) ?? "" };
+      if (priv.error) throw priv.error;
+      return { accepted: !!acc.data, version: (ver.data as string | null) ?? "", privacyVersion: (priv.data as string | null) ?? "" };
     },
   });
   const [checked, setChecked] = useState(false);
@@ -27,10 +34,13 @@ export function TermsGate({ children }: { children: ReactNode }) {
   async function accept() {
     if (!status.data?.version) return;
     setBusy(true);
-    const { error } = await supabase.rpc("accept_current_terms", { p_version: status.data.version });
+    const { error } = await supabase.rpc("accept_current_terms", {
+      p_version: status.data.version,
+      ...(status.data.privacyVersion ? { p_privacy_version: status.data.privacyVersion } : {}),
+    });
     setBusy(false);
     if (error) {
-      if (error.code === "PT409") { toast.info("Os Termos foram atualizados. Confira a versão mais recente."); setChecked(false); void status.refetch(); return; }
+      if (error.code === "PT409") { toast.info("Os Termos ou a Política de Privacidade foram atualizados. Confira a versão mais recente."); setChecked(false); void status.refetch(); return; }
       toast.error("Não foi possível registrar agora. Tente novamente."); return;
     }
     qc.setQueryData(["terms-accepted"], { ...status.data, accepted: true });
@@ -59,8 +69,8 @@ export function TermsGate({ children }: { children: ReactNode }) {
 
   return (
     <Shell>
-      <h1 className="text-2xl font-extrabold">Termos de Uso</h1>
-      <p className="text-sm">Para continuar, leia e aceite os Termos de Uso (versão {status.data?.version}) e conheça a Política de Privacidade do Mente em Jogo.</p>
+      <h1 className="text-2xl font-extrabold">Termos de Uso e Privacidade</h1>
+      <p className="text-sm">Para continuar, leia e aceite os Termos de Uso (versão {status.data?.version}) e conheça a Política de Privacidade (versão {status.data?.privacyVersion}) do Mente em Jogo.</p>
       <label className="flex items-start gap-2 text-sm">
         <Checkbox checked={checked} onCheckedChange={(c) => setChecked(!!c)} className="mt-0.5" />
         <span>Li e aceito os <Link to="/termos" target="_blank" className="font-semibold text-primary underline">Termos de Uso</Link> e estou ciente da <Link to="/privacidade" target="_blank" className="font-semibold text-primary underline">Política de Privacidade</Link>.</span>

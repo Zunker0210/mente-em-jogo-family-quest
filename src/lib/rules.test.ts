@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canAccessLevel, canPublishActivity, levelState, maxChildren } from "./rules";
+import { activityChecklist, canAccessLevel, canPublishActivity, isPublishedIncomplete, levelState, maxChildren, publishWarning } from "./rules";
 
 describe("regras de acesso", () => {
   it("plano gratuito libera somente o nível 1", () => {
@@ -23,5 +23,28 @@ describe("regras de acesso", () => {
     expect(
       canPublishActivity({ description: "Descrição completa", objectives: "Objetivo", materials: ["copo"], instructions: [] }),
     ).toBe(false);
+  });
+});
+
+describe("checklist de completude no admin", () => {
+  const cover = { is_cover: true, media_type: "image" };
+  const photo = { is_cover: false, media_type: "image" };
+  const video = { is_cover: false, media_type: "video" };
+
+  it("indica capa, quantidade de galeria, vídeo e habilidades", () => {
+    expect(activityChecklist([cover, photo, photo, video], 3)).toEqual({ hasCover: true, gallery: 2, hasVideo: true, skills: 3 });
+    expect(activityChecklist([], 0)).toEqual({ hasCover: false, gallery: 0, hasVideo: false, skills: 0 });
+  });
+  it("publicada incompleta = published sem capa ou sem vídeo", () => {
+    expect(isPublishedIncomplete("published", [cover])).toBe(true);
+    expect(isPublishedIncomplete("published", [photo, video])).toBe(true);
+    expect(isPublishedIncomplete("published", [cover, video])).toBe(false);
+    expect(isPublishedIncomplete("draft", [])).toBe(false);
+  });
+  it("publicar sem capa ou sem vídeo pede confirmação, sem bloquear", () => {
+    expect(publishWarning([cover, video])).toBeNull();
+    expect(publishWarning([video])).toBe("Esta atividade será publicada sem capa. Continuar?");
+    expect(publishWarning([cover])).toBe("Esta atividade será publicada sem vídeo. Continuar?");
+    expect(publishWarning([photo])).toBe("Esta atividade será publicada sem capa e sem vídeo. Continuar?");
   });
 });

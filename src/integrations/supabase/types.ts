@@ -729,9 +729,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      accept_current_terms:
-        | { Args: Record<PropertyKey, never>; Returns: Json }
-        | { Args: { p_version: string }; Returns: Json }
+      accept_current_terms: {
+        Args: { p_privacy_version?: string; p_version: string }
+        Returns: Json
+      }
       admin_reorder_media: {
         Args: { p_activity_id: string; p_ids: string[] }
         Returns: undefined
@@ -751,6 +752,10 @@ export type Database = {
       }
       admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       can_access_week: { Args: { _week_id: string }; Returns: boolean }
+      current_privacy_version: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       current_terms_version: {
         Args: Record<PropertyKey, never>
         Returns: string

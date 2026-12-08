@@ -62,6 +62,31 @@ export function canPublishActivity(a: {
   );
 }
 
+export type ChecklistMedia = { is_cover: boolean; media_type: string };
+
+/** Completeness indicators shown to admins. Informative only: publishing is never blocked by them. */
+export function activityChecklist(media: ChecklistMedia[], skillCount: number) {
+  return {
+    hasCover: media.some((m) => m.media_type === "image" && m.is_cover),
+    gallery: media.filter((m) => m.media_type === "image" && !m.is_cover).length,
+    hasVideo: media.some((m) => m.media_type === "video"),
+    skills: skillCount,
+  };
+}
+
+/** Published without a cover or without a video. */
+export function isPublishedIncomplete(status: string, media: ChecklistMedia[]) {
+  const c = activityChecklist(media, 0);
+  return status === "published" && (!c.hasCover || !c.hasVideo);
+}
+
+/** Confirmation text when an activity is about to be published without cover and/or video; null when nothing is missing. */
+export function publishWarning(media: ChecklistMedia[]) {
+  const c = activityChecklist(media, 0);
+  const missing = [...(c.hasCover ? [] : ["capa"]), ...(c.hasVideo ? [] : ["vídeo"])];
+  return missing.length ? `Esta atividade será publicada sem ${missing.join(" e sem ")}. Continuar?` : null;
+}
+
 export function slugify(s: string) {
   return s
     .normalize("NFD")
