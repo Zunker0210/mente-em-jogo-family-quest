@@ -160,7 +160,7 @@ function Page() {
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
             <div className="space-y-1.5">
               <Label htmlFor="nick">Apelido *</Label>
-              <Input id="nick" value={form.nickname} maxLength={40} onChange={(e) => setForm({ ...form, nickname: e.target.value })} placeholder="Ex.: Gustavo" />
+              <Input id="nick" value={form.nickname} maxLength={40} onChange={(e) => setForm({ ...form, nickname: e.target.value })} placeholder="Ex.: Lia" />
             </div>
             <div>
               <Label>Avatar</Label>

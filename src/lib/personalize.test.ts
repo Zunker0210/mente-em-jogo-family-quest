@@ -6,7 +6,7 @@ const base = "{{nomeCrianca}} fecha os olhos enquanto o adulto esconde um brinqu
 describe("personalizeActivityText", () => {
   it("Ana", () => expect(personalizeActivityText(base, "Ana")).toBe("Ana fecha os olhos enquanto o adulto esconde um brinquedo."));
   it("Pedro", () => expect(personalizeActivityText(base, "Pedro")).toBe("Pedro fecha os olhos enquanto o adulto esconde um brinquedo."));
-  it("Gustavo", () => expect(personalizeActivityText(base, "Gustavo")).toBe("Gustavo fecha os olhos enquanto o adulto esconde um brinquedo."));
+  it("Lia", () => expect(personalizeActivityText(base, "Lia")).toBe("Lia fecha os olhos enquanto o adulto esconde um brinquedo."));
   it("sem criança: início de frase maiúsculo", () => expect(personalizeActivityText(base, null)).toBe("A criança fecha os olhos enquanto o adulto esconde um brinquedo."));
   it("sem criança: meio de frase minúsculo", () =>
     expect(personalizeActivityText('"O copo ia cair!", diz {{nomeCrianca}}.', undefined)).toBe('"O copo ia cair!", diz a criança.'));
@@ -18,7 +18,7 @@ describe("personalizeActivityText", () => {
   });
   it("múltiplas ocorrências", () =>
     expect(personalizeActivityText("{{nomeCrianca}} pula. Depois {{nomeCrianca}} ri.", "Ana")).toBe("Ana pula. Depois Ana ri."));
-  it("texto sem marcador inalterado", () => expect(personalizeActivityText("Gustavo, o adulto, ajuda.", "Ana")).toBe("Gustavo, o adulto, ajuda."));
+  it("texto sem marcador inalterado", () => expect(personalizeActivityText("Lia, a adulta, ajuda.", "Ana")).toBe("Lia, a adulta, ajuda."));
   it("texto vazio", () => {
     expect(personalizeActivityText("", "Ana")).toBe("");
     expect(personalizeActivityText(null, "Ana")).toBe("");

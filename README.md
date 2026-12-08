@@ -1,5 +1,7 @@
 # Mente em Jogo — Family Quest
 
+[![CI](https://github.com/Zunker0210/mente-em-jogo-family-quest/actions/workflows/ci.yml/badge.svg)](https://github.com/Zunker0210/mente-em-jogo-family-quest/actions/workflows/ci.yml)
+
 > **Aprender brincando. Descobrir pensando.**
 > Plataforma web para pais e responsáveis conduzirem brincadeiras curtas, com materiais de casa, que estimulam memória, atenção e raciocínio em crianças pequenas — longe das telas.
 
@@ -153,6 +155,8 @@ O arquivo `.env` contém apenas a URL do projeto e a **chave publicável** do ba
 | `npm test` | Testes (Vitest, execução única) |
 | `npm run test:watch` | Testes em modo observação |
 
+A cada push no `main`, o GitHub Actions roda testes, lint e build (`.github/workflows/ci.yml`).
+
 ## Testes
 
 ```sh
@@ -213,4 +217,4 @@ Este projeto é desenvolvido com [Lovable](https://lovable.dev) e sincronizado c
 
 © 2026 Leandro Müller. Todos os direitos reservados.
 
-O código está público para consulta e portfólio. Uso, cópia ou redistribuição, total ou parcial, dependem de autorização prévia do autor.
+O código está público para consulta e portfólio. Uso, cópia ou redistribuição, total ou parcial, dependem de autorização prévia do autor. Veja [`LICENSE`](./LICENSE).
