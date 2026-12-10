@@ -42,7 +42,7 @@ describe("Premium concedido pelo admin", () => {
       "Vence em 7 dias",
     );
     expect(premiumSituation(new Date(now + 7 * DAY_MS + 1).toISOString(), now).label).toBe("Ativo");
-    expect(premiumSituation(new Date(now + 1).toISOString(), now).label).toBe("Vence em 1 dias");
+    expect(premiumSituation(new Date(now + 1).toISOString(), now).label).toBe("Vence em 1 dia");
     expect(premiumSituation(new Date(now).toISOString(), now).label).toBe("Vencido");
     expect(premiumSituation(null, now).label).toBe("Ativo");
   });

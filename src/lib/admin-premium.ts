@@ -19,7 +19,7 @@ export function premiumSituation(end: string | null, now = Date.now()) {
   if (end === null) return { kind: "indefinite", label: "Ativo", days: null } as const;
   const days = Math.ceil((Date.parse(end) - now) / DAY_MS);
   if (days <= 0) return { kind: "expired", label: "Vencido", days } as const;
-  if (days <= 7) return { kind: "expiring", label: `Vence em ${days} dias`, days } as const;
+  if (days <= 7) return { kind: "expiring", label: `Vence em ${days} ${days === 1 ? "dia" : "dias"}`, days } as const;
   return { kind: "active", label: "Ativo", days } as const;
 }
 

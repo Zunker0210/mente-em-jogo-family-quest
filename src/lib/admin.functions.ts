@@ -101,7 +101,7 @@ export const listGrantedPremiums = createServerFn({ method: "GET" })
     for (let offset = 0; ; offset += 100) {
       const { data: rows, error } = await context.supabase
         .from("subscriptions")
-        .select("user_id,updated_at,current_period_end,status")
+        .select("user_id,created_at,current_period_end,status")
         .eq("provider", "admin")
         .order("user_id")
         .range(offset, offset + 99);
@@ -115,7 +115,7 @@ export const listGrantedPremiums = createServerFn({ method: "GET" })
         result.push({
           userId: row.user_id,
           email: user.user.email,
-          grantedAt: row.updated_at,
+          grantedAt: row.created_at,
           currentPeriodEnd: row.current_period_end,
           status: row.status,
         });
