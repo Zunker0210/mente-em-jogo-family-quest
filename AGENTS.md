@@ -27,3 +27,4 @@
 
 - Admin Premium calculations live in `src/lib/admin-premium.ts`, shared by server and UI, with boundary tests; grants use conditional updates on `updated_at` and bounded retry to avoid shortening concurrent renewals. Why: one date rule and no silent overwrites.
 - Unlimited-to-dated Premium requires server-returned confirmation bound to the current subscription version; only admin-checked server functions resolve account emails. Why: no silent loss of unlimited access or private account exposure.
+- Keep Vite exactly pinned and launch-editor pinned via an override; preserve Bun's minimumReleaseAge without adding exceptions during security updates. Why: targeted security updates must not cause unrelated dependency upgrades.

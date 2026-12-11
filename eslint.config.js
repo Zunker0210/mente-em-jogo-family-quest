@@ -6,7 +6,7 @@ import tseslint from "typescript-eslint";
 
 // Formatação (Prettier) fica fora do lint: rode `npm run format` quando quiser formatar.
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi"] },
+  { ignores: ["dist", ".output", ".vinxi", ".oj-cache"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
