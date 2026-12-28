@@ -3,7 +3,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { Loading } from "@/components/states";
+import { legalDocMissing } from "@/lib/rules";
+import { ErrorBox, Loading } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,16 +21,25 @@ function Editor({ k, initial }: { k: string; initial: Doc }) {
   const qc = useQueryClient();
   const [d, setD] = useState(initial);
   const [preview, setPreview] = useState(false);
+  const [busy, setBusy] = useState(false);
   useEffect(() => setD(initial), [initial]);
   async function save() {
+    const missing = legalDocMissing(d);
+    if (missing.length) { toast.error(`Para salvar, preencha: ${missing.join(", ")}.`); return; }
     const value = { ...d, format: "markdown" };
+    setBusy(true);
     const { error } = await supabase.from("site_settings").upsert({ key: k, value_json: value, updated_at: new Date().toISOString() });
-    if (error) { toast.error(error.message); return; }
+    if (error) { setBusy(false); toast.error(error.message); return; }
     toast.success("Página atualizada");
-    qc.invalidateQueries({ queryKey: ["site_settings"] });
+    // Espera a releitura com os campos travados, para ela não sobrescrever uma edição seguinte.
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["site_settings_all"] }),
+      qc.invalidateQueries({ queryKey: ["site_settings"] }),
+    ]);
+    setBusy(false);
   }
   return (
-    <section className="space-y-3 rounded-3xl border bg-card p-5">
+    <fieldset disabled={busy} className="min-w-0 space-y-3 rounded-3xl border bg-card p-5">
       <div className="space-y-1.5"><Label htmlFor={`${k}-t`}>Título (aparece como título principal)</Label>
         <Input id={`${k}-t`} value={d.title} onChange={(e) => setD({ ...d, title: e.target.value })} /></div>
       <div className="space-y-1.5"><Label htmlFor={`${k}-v`}>Versão vigente</Label>
@@ -50,15 +60,27 @@ function Editor({ k, initial }: { k: string; initial: Doc }) {
           <p className="text-xs text-muted-foreground">Markdown: ## seção, ### subseção, **negrito**, - lista, [texto](https://…), --- separador. HTML não é exibido.</p>
         </>
       )}
-      <Button className="rounded-full" onClick={save}>Salvar</Button>
-    </section>
+      <Button className="rounded-full" onClick={save}>{busy ? "Salvando…" : "Salvar"}</Button>
+    </fieldset>
   );
 }
 
 function Page() {
-  const q = useQuery({ queryKey: ["site_settings_all"], queryFn: async () => (await supabase.from("site_settings").select("*").in("key", ["terms", "privacy"])).data ?? [] });
-  if (q.isLoading) return <Loading />;
-  const get = (k: string) => (q.data?.find((s) => s.key === k)?.value_json as Doc) ?? { title: "", body: "" };
+  const q = useQuery({ queryKey: ["site_settings_all"], queryFn: async () => {
+    const { data, error } = await supabase.from("site_settings").select("*").in("key", ["terms", "privacy"]);
+    if (error) throw error;
+    return data;
+  } });
+  if (q.isPending) return <Loading />;
+  // Sem os dados atuais não há editor: salvar em branco apagaria os documentos vigentes.
+  if (!q.data)
+    return (
+      <div className="space-y-3">
+        <ErrorBox message="Não foi possível carregar os documentos." />
+        <Button variant="outline" className="rounded-full" disabled={q.isFetching} onClick={() => void q.refetch()}>Tentar novamente</Button>
+      </div>
+    );
+  const get = (k: string) => (q.data.find((s) => s.key === k)?.value_json as Doc) ?? { title: "", body: "" };
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div><h2 className="mb-2 text-xl font-bold">Termos de uso</h2><Editor k="terms" initial={get("terms")} /></div>

@@ -95,3 +95,12 @@ export function slugify(s: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }
+
+/** Campos obrigatórios que faltam em um documento legal. Sem versão, ninguém consegue aceitar os Termos nem entrar no app. */
+export function legalDocMissing(d: { title?: string; body?: string; version?: string }) {
+  return [
+    ...(d.title?.trim() ? [] : ["título"]),
+    ...(d.body?.trim() ? [] : ["texto"]),
+    ...(d.version?.trim() ? [] : ["versão"]),
+  ];
+}

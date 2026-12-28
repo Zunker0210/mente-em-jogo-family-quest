@@ -9,7 +9,7 @@ import { canPublishActivity, publishWarning, slugify } from "@/lib/rules";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Loading } from "@/components/states";
+import { ErrorBox, Loading } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -52,7 +52,11 @@ function Page() {
   const act = useQuery({
     queryKey: ["admin-activity", id],
     enabled: !isNew,
-    queryFn: async () => (await supabase.from("activities").select("*, activity_skills(skill_id)").eq("id", id).single()).data,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("activities").select("*, activity_skills(skill_id)").eq("id", id).single();
+      if (error) throw error;
+      return data;
+    },
   });
   const [f, setF] = useState<F>(blank);
   const [busy, setBusy] = useState(false);
@@ -103,7 +107,15 @@ function Page() {
     if (isNew) navigate({ to: "/admin/atividades/$id", params: { id: aid as string } });
   }
 
-  if (!isNew && act.isLoading) return <Loading />;
+  if (!isNew && act.isPending) return <Loading />;
+  // Sem a atividade atual não há formulário: salvar aqui sobrescreveria sem checar edição simultânea.
+  if (!isNew && !act.data)
+    return (
+      <div className="space-y-3">
+        <ErrorBox message="Não foi possível carregar esta atividade." />
+        <Button variant="outline" className="rounded-full" disabled={act.isFetching} onClick={() => void act.refetch()}>Tentar novamente</Button>
+      </div>
+    );
 
   const T = ({ k, label, rows = 3, hint }: { k: keyof F; label: string; rows?: number; hint?: string }) => (
     <div className="space-y-1.5">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activityChecklist, canAccessLevel, canPublishActivity, isPublishedIncomplete, levelState, maxChildren, publishWarning } from "./rules";
+import { activityChecklist, canAccessLevel, canPublishActivity, isPublishedIncomplete, legalDocMissing, levelState, maxChildren, publishWarning } from "./rules";
 
 describe("regras de acesso", () => {
   it("plano gratuito libera somente o nível 1", () => {
@@ -46,5 +46,17 @@ describe("checklist de completude no admin", () => {
     expect(publishWarning([video])).toBe("Esta atividade será publicada sem capa. Continuar?");
     expect(publishWarning([cover])).toBe("Esta atividade será publicada sem vídeo. Continuar?");
     expect(publishWarning([photo])).toBe("Esta atividade será publicada sem capa e sem vídeo. Continuar?");
+  });
+});
+
+describe("documentos legais", () => {
+  const doc = { title: "Termos", body: "Texto", version: "2026-10-30" };
+  it("documento completo não tem pendências", () => {
+    expect(legalDocMissing(doc)).toEqual([]);
+  });
+  it("campo ausente, vazio ou só com espaços é apontado", () => {
+    expect(legalDocMissing({ ...doc, title: "" })).toEqual(["título"]);
+    expect(legalDocMissing({ ...doc, body: " \n " })).toEqual(["texto"]);
+    expect(legalDocMissing({ title: "Termos", body: "Texto" })).toEqual(["versão"]);
   });
 });
