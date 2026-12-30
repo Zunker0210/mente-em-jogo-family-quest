@@ -37,5 +37,5 @@ export function useSelectedChild() {
   const q = useQuery(childrenQuery);
   const list = q.data ?? [];
   const child = list.find((c) => c.id === selectedId) ?? list[0] ?? null;
-  return { child, list, select, isLoading: q.isLoading };
+  return { child, list, select, isLoading: q.isLoading, query: q };
 }

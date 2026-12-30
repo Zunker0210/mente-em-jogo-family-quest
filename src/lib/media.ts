@@ -27,7 +27,10 @@ export function videoRef(m: Pick<MediaItem, "video_provider" | "video_id">): Vid
   return null;
 }
 
-/** Lists media rows (RLS: only for visible activities); images get short-lived signed URLs (storage RLS re-checks access). */
+/**
+ * Lists media rows (RLS: only for visible activities); images get short-lived signed URLs (storage RLS re-checks access).
+ * An image whose link failed stays in the list without `url`: the admin must see and reorder it; family screens skip it.
+ */
 export function useActivityMedia(activityId?: string) {
   return useQuery({
     queryKey: ["activity-media", activityId],
@@ -46,7 +49,7 @@ export function useActivityMedia(activityId?: string) {
       if (!imgs.length) return { images: [], videos };
       const { data: signed } = await supabase.storage.from(MEDIA_BUCKET).createSignedUrls(imgs.map((r) => r.storage_path!), SIGNED_URL_SECONDS);
       const byPath = new Map((signed ?? []).filter((s) => s.signedUrl).map((s) => [s.path, s.signedUrl]));
-      const images = imgs.map((r) => ({ ...r, url: byPath.get(r.storage_path!) ?? undefined })).filter((r) => r.url);
+      const images = imgs.map((r) => ({ ...r, url: byPath.get(r.storage_path!) ?? undefined }));
       return { images, videos };
     },
   });

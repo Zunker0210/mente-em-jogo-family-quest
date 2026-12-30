@@ -4,10 +4,12 @@ import { toast } from "sonner";
 import { ArrowDown, ArrowUp, Star, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { MEDIA_BUCKET, useActivityMedia, type MediaItem } from "@/lib/media";
+import { retryFailed } from "@/lib/content";
 import { parseVideoUrl } from "@/lib/video";
 import { detectImage } from "@/lib/image-validate";
 import { uploadActivityImage } from "@/lib/media.functions";
 import { useServerFn } from "@tanstack/react-start";
+import { ErrorBox } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -100,6 +102,9 @@ export function AdminMedia({ activityId, steps }: { activityId: string; steps: s
     </select>
   );
 
+  const retry = retryFailed(media);
+  if (retry) return <ErrorBox message="Não foi possível carregar as imagens e vídeos." onRetry={retry} />;
+
   return (
     <section className="space-y-4 rounded-3xl border bg-card p-5">
       <div>
@@ -147,7 +152,8 @@ function MediaRow({ m, idx, total, StepSelect, steps, onMove, onCover, onUpdate,
   const isImage = m.media_type === "image";
   return (
     <li className="space-y-2 rounded-2xl border p-3">
-      {isImage ? <img src={m.url} alt={m.alt_text} className="h-auto max-h-56 w-full rounded-xl bg-muted/40 object-contain" />
+      {isImage ? (m.url ? <img src={m.url} alt={m.alt_text} className="h-auto max-h-56 w-full rounded-xl bg-muted/40 object-contain" />
+        : <div className="flex aspect-video items-center justify-center rounded-xl bg-muted text-sm font-semibold">Prévia indisponível</div>)
         : <div className="flex aspect-video items-center justify-center rounded-xl bg-muted text-sm font-semibold">Vídeo {m.video_provider === "youtube" ? "YouTube" : "Vimeo"} · {m.video_id}</div>}
       {m.is_cover && <span className="inline-block rounded-full bg-sun px-2 py-0.5 text-xs font-bold">Capa</span>}
       {isImage && <Input aria-label="Descrição para acessibilidade" value={alt} onChange={(e) => setAlt(e.target.value)} maxLength={300} />}

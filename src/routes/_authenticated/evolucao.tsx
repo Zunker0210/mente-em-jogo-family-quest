@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { sessionsQuery, favoritesQuery } from "@/lib/content";
+import { sessionsQuery, favoritesQuery, retryFailed } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
 import { COMPLETION_LABEL, INTEREST_LABEL } from "@/lib/rules";
-import { Loading, Empty, NeedChild } from "@/components/states";
+import { ErrorBox, Loading, Empty, NeedChild } from "@/components/states";
 
 export const Route = createFileRoute("/_authenticated/evolucao")({
   head: () => ({ meta: [{ title: "Evolução — Mente em Jogo" }, { name: "description", content: "Histórico de brincadeiras registradas." }] }),
@@ -20,9 +20,11 @@ function Bar({ label, value, max, cls }: { label: string; value: number; max: nu
 }
 
 function Page() {
-  const { child, isLoading } = useSelectedChild();
+  const { child, isLoading, query: kids } = useSelectedChild();
   const sessions = useQuery(sessionsQuery(child?.id));
   const favs = useQuery(favoritesQuery(child?.id));
+  const retry = retryFailed(kids, sessions);
+  if (retry) return <ErrorBox message="Não foi possível carregar a evolução." onRetry={retry} />;
   if (isLoading || sessions.isLoading) return <Loading />;
   if (!child) return <NeedChild />;
   const list = sessions.data ?? [];
@@ -48,7 +50,7 @@ function Page() {
         <p className="text-sm text-muted-foreground">Representa apenas a participação e as observações feitas por você. Não é avaliação nem diagnóstico.</p>
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {[["Registros", list.length], ["Brincadeiras diferentes", distinct], ["Favoritas", favs.data?.size ?? 0], ["Nível atual", child.current_level_number]].map(([l, v]) => (
+        {[["Registros", list.length], ["Brincadeiras diferentes", distinct], ["Favoritas", favs.data?.size ?? "—"], ["Nível atual", child.current_level_number]].map(([l, v]) => (
           <div key={l} className="rounded-3xl border bg-card p-4"><p className="font-display text-3xl font-extrabold text-primary">{v}</p><p className="text-sm text-muted-foreground">{l}</p></div>
         ))}
       </div>
@@ -69,7 +71,10 @@ function Page() {
           {list.map((s) => (
             <li key={s.id} className="py-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <Link to="/atividades/$slug" params={{ slug: s.activities?.slug ?? "" }} className="font-bold text-primary">{s.activities?.title}</Link>
+                {/* O banco esconde a atividade fora do plano ou despublicada; o registro da família continua. */}
+                {s.activities
+                  ? <Link to="/atividades/$slug" params={{ slug: s.activities.slug }} className="font-bold text-primary">{s.activities.title}</Link>
+                  : <span className="font-bold text-muted-foreground">Brincadeira indisponível no momento</span>}
                 <span className="text-sm text-muted-foreground">{new Date(s.completed_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</span>
               </div>
               <p className="text-sm">{COMPLETION_LABEL[s.completion_status]}{s.interest_observation && ` · ${INTEREST_LABEL[s.interest_observation as keyof typeof INTEREST_LABEL]}`}</p>

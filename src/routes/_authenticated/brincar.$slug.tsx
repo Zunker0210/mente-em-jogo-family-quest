@@ -2,11 +2,11 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
-import { activityBySlugQuery } from "@/lib/content";
+import { activityBySlugQuery, retryFailed } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
 import { personalizeActivity } from "@/lib/personalize";
 import { mediaForStep, useActivityMedia } from "@/lib/media";
-import { Loading, Empty } from "@/components/states";
+import { ErrorBox, Loading, Empty } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { RegisterSessionDialog } from "@/components/register-session";
 
@@ -18,10 +18,13 @@ export const Route = createFileRoute("/_authenticated/brincar/$slug")({
 function Page() {
   const { slug } = Route.useParams();
   const q = useQuery(activityBySlugQuery(slug));
-  const { child } = useSelectedChild();
+  const { child, query: kids } = useSelectedChild();
   const navigate = useNavigate();
   const [step, setStep] = useState(-1);
   const media = useActivityMedia(q.data?.id);
+  const retry = retryFailed(q);
+  if (retry) return <ErrorBox message="Não foi possível carregar esta atividade." onRetry={retry} />;
+  const retryChild = retryFailed(kids);
   if (q.isLoading) return <Loading />;
   const a = q.data ? personalizeActivity(q.data, child?.nickname) : null;
   if (!a) return <Empty title="Atividade indisponível" />;
@@ -53,6 +56,7 @@ function Page() {
             <p className="font-display text-6xl">🎉</p>
             <h1 className="text-4xl font-extrabold">Brincadeira concluída!</h1>
             <p className="text-lg text-muted-foreground">Cada tentativa vale. Quer registrar como foi?</p>
+            {retryChild && <ErrorBox message="Não foi possível carregar o perfil da criança." onRetry={retryChild} />}
             {child && (
               <RegisterSessionDialog
                 childId={child.id}
@@ -65,7 +69,7 @@ function Page() {
           </div>
         ) : (
           <div className="space-y-5">
-            {(() => { const m = mediaForStep(media.data?.images ?? [], step, total); return m ? <img src={m.url} alt={m.alt_text} className="mx-auto h-auto max-h-80 max-w-full rounded-3xl object-contain" /> : null; })()}
+            {(() => { const m = mediaForStep((media.data?.images ?? []).filter((i) => i.url), step, total); return m ? <img src={m.url} alt={m.alt_text} className="mx-auto h-auto max-h-80 max-w-full rounded-3xl object-contain" /> : null; })()}
             <p className="text-center font-display text-3xl font-bold leading-snug md:text-4xl" aria-live="polite">{a.instructions[step]}</p>
           </div>
         )}

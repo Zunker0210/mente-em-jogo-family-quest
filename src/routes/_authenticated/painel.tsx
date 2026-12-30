@@ -2,10 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { useSelectedChild } from "@/lib/children";
-import { activitiesQuery, levelsQuery, sessionsQuery } from "@/lib/content";
+import { activitiesQuery, levelsQuery, retryFailed, sessionsQuery } from "@/lib/content";
 import { useAccount } from "@/lib/account";
 import { ChildAvatar } from "@/components/avatar";
-import { Loading, NeedChild } from "@/components/states";
+import { ErrorBox, Loading, NeedChild } from "@/components/states";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { ActivityCard } from "@/components/activity-card";
@@ -16,13 +16,15 @@ export const Route = createFileRoute("/_authenticated/painel")({
 });
 
 function Painel() {
-  const { child, isLoading } = useSelectedChild();
+  const { child, isLoading, query: kids } = useSelectedChild();
   const { data: account } = useAccount();
   const acts = useQuery(activitiesQuery);
   const levels = useQuery(levelsQuery);
   const sessions = useQuery(sessionsQuery(child?.id));
 
-  if (isLoading || acts.isLoading) return <Loading />;
+  const retry = retryFailed(kids, acts, sessions);
+  if (retry) return <ErrorBox message="Não foi possível carregar o painel." onRetry={retry} />;
+  if (isLoading || acts.isLoading || sessions.isLoading) return <Loading />;
   if (!child) return <NeedChild />;
 
   const levelNum = child.current_level_number;
@@ -39,7 +41,7 @@ function Painel() {
       <section className="flex flex-col gap-4 rounded-3xl bg-primary p-6 text-primary-foreground md:flex-row md:items-center">
         <ChildAvatar avatarKey={child.avatar_key} size="lg" />
         <div className="flex-1">
-          <p className="text-sm font-semibold opacity-90">Olá, {account?.displayName}! Hoje é dia de brincar com</p>
+          <p className="text-sm font-semibold opacity-90">Olá{account ? `, ${account.displayName}` : ""}! Hoje é dia de brincar com</p>
           <h1 className="text-4xl font-extrabold">{child.nickname}</h1>
           <p className="mt-1 font-semibold">Nível {levelNum} · {level?.title} {week ? `· Semana ${week}` : ""}</p>
         </div>

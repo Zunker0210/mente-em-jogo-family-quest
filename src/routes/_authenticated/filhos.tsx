@@ -7,12 +7,13 @@ import { Plus, Pencil, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSelectedChild, type Child } from "@/lib/children";
 import { useAccount } from "@/lib/account";
+import { retryFailed } from "@/lib/content";
 import { maxChildren } from "@/lib/rules";
 import { AVATARS, ChildAvatar, type AvatarKey } from "@/components/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loading, Empty } from "@/components/states";
+import { ErrorBox, Loading, Empty } from "@/components/states";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
@@ -32,8 +33,9 @@ type Form = { nickname: string; birth_month: string; birth_year: string; avatar_
 const empty: Form = { nickname: "", birth_month: "", birth_year: "", avatar_key: "raposa", interests: "", current_level_number: "1" };
 
 function Page() {
-  const { list, child, select, isLoading } = useSelectedChild();
-  const { data: account } = useAccount();
+  const { list, child, select, isLoading, query: kids } = useSelectedChild();
+  const accountQ = useAccount();
+  const account = accountQ.data;
   const qc = useQueryClient();
   const [editing, setEditing] = useState<Child | "new" | null>(null);
   const [form, setForm] = useState<Form>(empty);
@@ -100,7 +102,9 @@ function Page() {
     onError: () => toast.error("Não foi possível excluir o perfil. Tente novamente."),
   });
 
-  if (isLoading) return <Loading />;
+  const retry = retryFailed(kids, accountQ);
+  if (retry) return <ErrorBox message="Não foi possível carregar os perfis." onRetry={retry} />;
+  if (isLoading || accountQ.isLoading) return <Loading />;
 
   return (
     <div className="space-y-6">

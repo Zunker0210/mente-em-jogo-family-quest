@@ -59,7 +59,7 @@ function Page() {
         <h2 className="text-xl font-bold">Seus dados</h2>
         <p className="text-sm text-muted-foreground">E-mail: {data?.user.email}</p>
         <div className="space-y-1.5"><Label htmlFor="n">Nome</Label><Input id="n" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} /></div>
-        <Button className="rounded-full" onClick={saveName}>Salvar</Button>
+        <Button className="rounded-full" onClick={saveName} disabled={!data}>Salvar</Button>
       </section>
       <section className="space-y-3 rounded-3xl border bg-card p-5">
         <h2 className="text-xl font-bold">Alterar senha</h2>

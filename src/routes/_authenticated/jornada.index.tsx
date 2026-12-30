@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Lock, CheckCircle2, PlayCircle, Hourglass, Star } from "lucide-react";
-import { levelsQuery, sessionsQuery, activitiesQuery } from "@/lib/content";
+import { levelsQuery, retryFailed, sessionsQuery, activitiesQuery } from "@/lib/content";
 import { useAccount } from "@/lib/account";
 import { useSelectedChild } from "@/lib/children";
 import { canAccessLevel, levelState, LEVEL_STATE_LABEL, type LevelState } from "@/lib/rules";
-import { Loading } from "@/components/states";
+import { ErrorBox, Loading } from "@/components/states";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/jornada/")({
@@ -24,10 +24,13 @@ const STYLE: Record<LevelState, { cls: string; icon: typeof Lock }> = {
 function Page() {
   const levels = useQuery(levelsQuery);
   const acts = useQuery(activitiesQuery);
-  const { data: account } = useAccount();
-  const { child } = useSelectedChild();
+  const accountQ = useAccount();
+  const account = accountQ.data;
+  const { child, isLoading, query: kids } = useSelectedChild();
   const sessions = useQuery(sessionsQuery(child?.id));
-  if (levels.isLoading) return <Loading />;
+  const retry = retryFailed(levels, acts, accountQ, kids, sessions);
+  if (retry) return <ErrorBox message="Não foi possível carregar a jornada." onRetry={retry} />;
+  if (levels.isLoading || acts.isLoading || accountQ.isLoading || isLoading || sessions.isLoading) return <Loading />;
   const done = new Set((sessions.data ?? []).map((s) => s.activity_id));
 
   return (

@@ -39,6 +39,13 @@ export function comparePremiumEnds(
   );
 }
 
+/** Situação da assinatura para a família: "ativa" no banco com o prazo vencido já não vale. */
+export function subscriptionSituation(status: string, end: string | null, now = Date.now()) {
+  if (status === "past_due") return "Pagamento pendente";
+  if (status === "canceled") return "Cancelada";
+  return status === "expired" || premiumSituation(end, now).kind === "expired" ? "Vencida" : "Ativa";
+}
+
 export function familyPremiumNotice(end: string | null, now = Date.now()) {
   const state = premiumSituation(end, now);
   if (end === null) return "Premium concedido pela equipe, sem data de término.";

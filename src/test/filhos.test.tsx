@@ -9,10 +9,10 @@ const db = vi.hoisted(() => ({ insert: vi.fn(), remove: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { from: () => ({ delete: () => ({ eq: db.remove }), insert: () => ({ select: () => ({ single: db.insert }) }) }) },
 }));
-vi.mock("@/lib/account", () => ({ useAccount: () => ({ data: { isPremium: true, user: { id: "u1" } } }) }));
+vi.mock("@/lib/account", () => ({ useAccount: () => ({ data: { isPremium: true, user: { id: "u1" } }, isLoading: false }) }));
 vi.mock("@/lib/children", () => {
   const child = { id: "c1", nickname: "Lia", avatar_key: "raposa", interests: [], current_level_number: 1, start_date: "2026-01-01" };
-  return { useSelectedChild: () => ({ list: [child], child, select: vi.fn(), isLoading: false }) };
+  return { useSelectedChild: () => ({ list: [child], child, select: vi.fn(), isLoading: false, query: { data: [child] } }) };
 });
 vi.mock("@tanstack/react-router", () => ({ createFileRoute: () => (options: object) => options }));
 

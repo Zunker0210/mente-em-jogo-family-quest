@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CreditCard } from "lucide-react";
 import { useAccount } from "@/lib/account";
+import { retryFailed } from "@/lib/content";
 import { PlansGrid } from "@/components/plans-grid";
-import { Loading } from "@/components/states";
-import { familyPremiumNotice, premiumDate, premiumSituation } from "@/lib/admin-premium";
+import { ErrorBox, Loading } from "@/components/states";
+import { familyPremiumNotice, premiumDate, premiumSituation, subscriptionSituation } from "@/lib/admin-premium";
 
 export const Route = createFileRoute("/_authenticated/assinatura")({
   head: () => ({
@@ -20,8 +21,11 @@ export const Route = createFileRoute("/_authenticated/assinatura")({
 });
 
 function Page() {
-  const { data, isLoading } = useAccount();
-  if (isLoading || !data) return <Loading />;
+  const account = useAccount();
+  const { data } = account;
+  const retry = retryFailed(account);
+  if (retry) return <ErrorBox message="Não foi possível carregar sua assinatura." onRetry={retry} />;
+  if (!data) return <Loading />;
   const sub = data.subscription;
   const notice = sub?.provider === "admin" ? familyPremiumNotice(sub.current_period_end) : null;
   return (
@@ -40,8 +44,8 @@ function Page() {
         <p className="text-3xl font-extrabold">{data.isPremium ? "Premium" : "Gratuito"}</p>
         {sub && (
           <p className="mt-1 text-sm text-muted-foreground">
-            Situação: {sub.status}
-            {sub.current_period_end && ` · válido até ${premiumDate(sub.current_period_end)}`}
+            Situação: {subscriptionSituation(sub.status, sub.current_period_end)}
+            {sub.current_period_end && ` · ${premiumSituation(sub.current_period_end).kind === "expired" ? "venceu em" : "válido até"} ${premiumDate(sub.current_period_end)}`}
             {sub.granted_by_admin && " · concedido pela equipe"}
           </p>
         )}

@@ -31,6 +31,11 @@ export function NeedChild() {
   );
 }
 
-export function ErrorBox({ message }: { message: string }) {
-  return <div className="rounded-2xl bg-destructive/10 p-4 text-destructive" role="alert">{message}</div>;
+export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  return (
+    <div className="rounded-2xl bg-destructive/10 p-4 text-destructive" role="alert">
+      {message}
+      {onRetry && <Button variant="outline" className="mt-3 block rounded-full text-foreground" onClick={onRetry}>Tentar novamente</Button>}
+    </div>
+  );
 }

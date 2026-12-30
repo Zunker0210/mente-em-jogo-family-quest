@@ -24,5 +24,5 @@ export function useFavorites(childId: string | undefined) {
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Erro ao salvar favorito"),
   });
-  return { favorites: q.data ?? new Set<string>(), toggle };
+  return { favorites: q.data ?? new Set<string>(), toggle, query: q };
 }

@@ -9,7 +9,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 import { Route } from "@/routes/_authenticated/assinatura";
 const Page = (Route as unknown as { component: ComponentType }).component;
-function setup(end: string | null, provider = "admin") {
+function setup(end: string | null, provider = "admin", status = "trialing") {
   account.useAccount.mockReturnValue({
     isLoading: false,
     data: {
@@ -18,7 +18,7 @@ function setup(end: string | null, provider = "admin") {
         provider,
         current_period_end: end,
         granted_by_admin: "admin",
-        status: "trialing",
+        status,
       },
     },
   });
@@ -53,5 +53,16 @@ describe("avisos da assinatura da família", () => {
   it("não exibe aviso de concessão para outros provedores", () => {
     setup(null, "outro");
     expect(screen.queryByRole("status")).toBeNull();
+  });
+  it.each([
+    ["trialing", null, "Situação: Ativa · concedido pela equipe"],
+    ["active", "2027-03-01T12:00:00Z", "Situação: Ativa · válido até 01/03/2027 · concedido pela equipe"],
+    ["trialing", "2026-11-30T21:00:00Z", "Situação: Vencida · venceu em 30/11/2026 · concedido pela equipe"],
+    ["expired", "2026-11-30T21:00:00Z", "Situação: Vencida · venceu em 30/11/2026 · concedido pela equipe"],
+    ["past_due", "2027-03-01T12:00:00Z", "Situação: Pagamento pendente · válido até 01/03/2027 · concedido pela equipe"],
+    ["canceled", null, "Situação: Cancelada · concedido pela equipe"],
+  ])("situação %s com término %s aparece em português", (status, end, text) => {
+    setup(end, "admin", status);
+    expect(screen.getByText(/^Situação:/)).toHaveTextContent(text);
   });
 });

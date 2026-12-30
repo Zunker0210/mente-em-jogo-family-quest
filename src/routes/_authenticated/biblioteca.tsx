@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { activitiesQuery, sessionsQuery, skillsQuery } from "@/lib/content";
+import { activitiesQuery, retryFailed, sessionsQuery, skillsQuery } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
 import { useFavorites } from "@/lib/use-favorite";
 import { ActivityCard } from "@/components/activity-card";
@@ -32,9 +32,9 @@ function F({ value, onChange, placeholder, items }: { value: string; onChange: (
 function Page() {
   const acts = useQuery(activitiesQuery);
   const skills = useQuery(skillsQuery);
-  const { child } = useSelectedChild();
+  const { child, query: kids } = useSelectedChild();
   const sessions = useQuery(sessionsQuery(child?.id));
-  const { favorites } = useFavorites(child?.id);
+  const { favorites, query: favs } = useFavorites(child?.id);
   const [text, setText] = useState("");
   const [level, setLevel] = useState(ALL);
   const [week, setWeek] = useState(ALL);
@@ -60,7 +60,7 @@ function Page() {
     if (status === "favoritas" && !favorites.has(a.id)) return false;
     return true;
   });
-
+  const retry = retryFailed(acts, skills, kids, sessions, favs);
 
   return (
     <div className="space-y-5">
@@ -79,10 +79,9 @@ function Page() {
         <F value={duration} onChange={setDuration} placeholder="Duração" items={[["curta", "Até 10 min"], ["longa", "Mais de 10 min"]]} />
         <F value={status} onChange={setStatus} placeholder="Status" items={[["feitas", "Já realizadas"], ["nao", "Ainda não feitas"], ["favoritas", "Favoritas"]]} />
       </div>
-      {acts.isLoading ? (
-        <Loading />
-      ) : acts.error ? (
-        <ErrorBox message="Não foi possível carregar as atividades." />
+      {retry && <ErrorBox message={acts.data ? "Parte dos dados não carregou. Filtros e marcações podem estar incompletos." : "Não foi possível carregar as atividades."} onRetry={retry} />}
+      {!acts.data ? (
+        !retry && <Loading />
       ) : filtered.length === 0 ? (
         <Empty title="Nenhuma brincadeira encontrada">Tente remover algum filtro.</Empty>
       ) : (

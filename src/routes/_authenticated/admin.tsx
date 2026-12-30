@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useAccount } from "@/lib/account";
-import { Loading, Empty } from "@/components/states";
+import { retryFailed } from "@/lib/content";
+import { Loading, Empty, ErrorBox } from "@/components/states";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Administração — Mente em Jogo" }, { name: "description", content: "Painel administrativo." }] }),
@@ -16,7 +17,10 @@ const TABS = [
 ] as const;
 
 function AdminLayout() {
-  const { data, isLoading } = useAccount();
+  const account = useAccount();
+  const { data, isLoading } = account;
+  const retry = retryFailed(account);
+  if (retry) return <ErrorBox message="Não foi possível conferir seu acesso." onRetry={retry} />;
   if (isLoading) return <Loading />;
   if (!data?.isAdmin) return <Empty title="Acesso restrito">Esta área é exclusiva para administradores.</Empty>;
   return (

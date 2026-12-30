@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Lock, Hourglass, ArrowLeft } from "lucide-react";
-import { levelsQuery, activitiesQuery, sessionsQuery } from "@/lib/content";
+import { levelsQuery, activitiesQuery, retryFailed, sessionsQuery } from "@/lib/content";
 import { useAccount } from "@/lib/account";
 import { useSelectedChild } from "@/lib/children";
 import { useFavorites } from "@/lib/use-favorite";
 import { canAccessLevel } from "@/lib/rules";
 import { ActivityCard } from "@/components/activity-card";
-import { Loading, Empty } from "@/components/states";
+import { ErrorBox, Loading, Empty } from "@/components/states";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/jornada/$numero")({
@@ -20,11 +20,14 @@ function Page() {
   const n = Number(numero);
   const levels = useQuery(levelsQuery);
   const acts = useQuery(activitiesQuery);
-  const { data: account } = useAccount();
-  const { child } = useSelectedChild();
+  const accountQ = useAccount();
+  const account = accountQ.data;
+  const { child, isLoading, query: kids } = useSelectedChild();
   const sessions = useQuery(sessionsQuery(child?.id));
   const { favorites } = useFavorites(child?.id);
-  if (levels.isLoading || acts.isLoading) return <Loading />;
+  const retry = retryFailed(levels, acts, accountQ, kids, sessions);
+  if (retry) return <ErrorBox message="Não foi possível carregar este nível." onRetry={retry} />;
+  if (levels.isLoading || acts.isLoading || accountQ.isLoading || isLoading || sessions.isLoading) return <Loading />;
   const level = levels.data?.find((l) => l.number === n);
   if (!level) return <Empty title="Nível não encontrado" />;
   const accessible = canAccessLevel(n, { isPremium: !!account?.isPremium, isAdmin: !!account?.isAdmin });

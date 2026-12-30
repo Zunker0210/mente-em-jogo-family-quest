@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Clock, Heart, Printer, ShieldAlert, Lightbulb, Package, ListChecks, Sparkles, Feather, Rocket, ArrowLeft, Hand, MonitorSmartphone, Lock } from "lucide-react";
-import { activityBySlugQuery, sessionsQuery } from "@/lib/content";
+import { activityBySlugQuery, retryFailed, sessionsQuery } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
 import { personalizeActivity } from "@/lib/personalize";
 import { coverOf, generalMedia, mediaForStep, useActivityMedia, videoRef } from "@/lib/media";
@@ -9,7 +9,7 @@ import { VideoDemo } from "@/components/video-demo";
 import { ZoomableImage } from "@/components/zoomable-image";
 import { useFavorites } from "@/lib/use-favorite";
 import { COMPLETION_LABEL } from "@/lib/rules";
-import { Loading, Empty, NeedChild } from "@/components/states";
+import { ErrorBox, Loading, Empty, NeedChild } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { RegisterSessionDialog } from "@/components/register-session";
 import type { ReactNode } from "react";
@@ -31,10 +31,13 @@ function Block({ icon: Icon, title, children, tone = "bg-card" }: { icon: typeof
 function Page() {
   const { slug } = Route.useParams();
   const q = useQuery(activityBySlugQuery(slug));
-  const { child } = useSelectedChild();
-  const { favorites, toggle } = useFavorites(child?.id);
+  const { child, query: kids } = useSelectedChild();
+  const { favorites, toggle, query: favs } = useFavorites(child?.id);
   const sessions = useQuery(sessionsQuery(child?.id));
   const media = useActivityMedia(q.data?.id);
+  const retry = retryFailed(q);
+  if (retry) return <ErrorBox message="Não foi possível carregar esta atividade." onRetry={retry} />;
+  const retryPart = retryFailed(kids, sessions, favs, media);
   if (q.isLoading) return <Loading />;
   const a = q.data ? personalizeActivity(q.data, child?.nickname) : null;
   if (!a)
@@ -43,7 +46,7 @@ function Page() {
         <Lock className="mx-auto mb-2 h-6 w-6" />Esta brincadeira não existe, ainda não foi publicada ou faz parte do plano Premium.
       </Empty>
     );
-  const images = media.data?.images ?? [];
+  const images = (media.data?.images ?? []).filter((m) => m.url);
   const videos = media.data?.videos ?? [];
   const cover = coverOf(images);
   const gallery = [...generalMedia(images, a.instructions.length), ...images.filter((m) => m.step_index !== null && m.step_index < a.instructions.length)].filter((m) => m.id !== cover?.id && m.url);
@@ -83,18 +86,19 @@ function Page() {
         </div>
       </div>
 
+      {retryPart && <div className="no-print"><ErrorBox message="Parte desta ficha não carregou (perfil, registros, favoritos ou imagens)." onRetry={retryPart} /></div>}
       <div className="no-print flex flex-wrap gap-2">
         {child ? (
           <>
             <RegisterSessionDialog childId={child.id} childName={child.nickname} activityId={a.id} trigger={<Button className="rounded-full">Registrar realização</Button>} />
-            <Button variant="outline" className="rounded-full" onClick={() => toggle.mutate(a.id)} aria-pressed={fav}>
+            <Button variant="outline" className="rounded-full" disabled={!favs.data} onClick={() => toggle.mutate(a.id)} aria-pressed={fav}>
               <Heart className={fav ? "h-4 w-4 fill-coral text-coral" : "h-4 w-4"} /> {fav ? "Favorita" : "Favoritar"}
             </Button>
           </>
         ) : null}
         <Button variant="ghost" className="rounded-full" onClick={() => window.print()}><Printer className="h-4 w-4" /> Imprimir</Button>
       </div>
-      {!child && <div className="no-print"><NeedChild /></div>}
+      {kids.data && !child && <div className="no-print"><NeedChild /></div>}
 
       <Block icon={Sparkles} title="Objetivo"><p>{a.objectives}</p></Block>
       <Block icon={Package} title="Materiais">

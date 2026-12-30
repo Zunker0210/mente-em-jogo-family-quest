@@ -1,5 +1,14 @@
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, type UseQueryResult } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+
+/**
+ * Se alguma leitura falhou (ou parou por falta de conexão) sem nada para mostrar, devolve a função que
+ * tenta de novo só as que faltam. Atualização que falha com dados já na tela não conta.
+ */
+export function retryFailed(...queries: Pick<UseQueryResult, "data" | "isError" | "fetchStatus" | "refetch">[]) {
+  const failed = queries.filter((q) => q.data === undefined && (q.isError || q.fetchStatus === "paused"));
+  return failed.length ? () => failed.forEach((q) => void q.refetch()) : undefined;
+}
 
 const ACTIVITY_SELECT =
   "*, weeks!inner(week_number, title, levels!inner(number, title)), activity_skills(skills(key, name))";
@@ -12,7 +21,8 @@ export const levelsQuery = queryOptions({
       supabase.from("weeks").select("*").order("week_number"),
       supabase.rpc("level_summary"),
     ]);
-    if (levels.error) throw levels.error;
+    const error = levels.error ?? weeks.error ?? summary.error;
+    if (error) throw error;
     const counts = new Map((summary.data ?? []).map((s) => [s.level_id, Number(s.published_count)]));
     return (levels.data ?? []).map((l) => ({
       ...l,
@@ -72,5 +82,9 @@ export const favoritesQuery = (childId: string | undefined) =>
 
 export const skillsQuery = queryOptions({
   queryKey: ["skills"],
-  queryFn: async () => (await supabase.from("skills").select("*").order("name")).data ?? [],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("skills").select("*").order("name");
+    if (error) throw error;
+    return data;
+  },
 });

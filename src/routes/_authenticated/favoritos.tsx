@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { activitiesQuery } from "@/lib/content";
+import { activitiesQuery, retryFailed } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
 import { useFavorites } from "@/lib/use-favorite";
 import { ActivityCard } from "@/components/activity-card";
-import { Loading, Empty, NeedChild } from "@/components/states";
+import { ErrorBox, Loading, Empty, NeedChild } from "@/components/states";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/favoritos")({
@@ -13,10 +13,12 @@ export const Route = createFileRoute("/_authenticated/favoritos")({
 });
 
 function Page() {
-  const { child, isLoading } = useSelectedChild();
+  const { child, isLoading, query: kids } = useSelectedChild();
   const acts = useQuery(activitiesQuery);
-  const { favorites } = useFavorites(child?.id);
-  if (isLoading || acts.isLoading) return <Loading />;
+  const { favorites, query: favs } = useFavorites(child?.id);
+  const retry = retryFailed(kids, acts, favs);
+  if (retry) return <ErrorBox message="Não foi possível carregar as favoritas." onRetry={retry} />;
+  if (isLoading || acts.isLoading || favs.isLoading) return <Loading />;
   if (!child) return <NeedChild />;
   const list = (acts.data ?? []).filter((a) => favorites.has(a.id));
   return (
