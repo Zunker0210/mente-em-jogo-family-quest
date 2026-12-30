@@ -112,7 +112,15 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    let userId: string | undefined;
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      // Os dados em memória são da conta anterior: nunca mostrá-los a outra pessoa. SIGNED_IN também
+      // chega quando a mesma pessoa volta para a aba; nesse caso eles ficam, para não perder rascunhos.
+      if (event === "SIGNED_OUT") queryClient.clear();
+      if (session) {
+        if (userId && session.user.id !== userId) void queryClient.resetQueries();
+        userId = session.user.id;
+      }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();

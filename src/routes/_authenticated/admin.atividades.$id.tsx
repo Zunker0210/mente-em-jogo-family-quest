@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -44,6 +44,11 @@ const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 
 function Page() {
   const { id } = Route.useParams();
+  // Cada atividade tem seu próprio formulário: rascunho e versão nunca passam de uma para outra.
+  return <ActivityForm key={id} id={id} />;
+}
+
+function ActivityForm({ id }: { id: string }) {
   const isNew = id === "nova";
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -61,10 +66,14 @@ function Page() {
   const [f, setF] = useState<F>(blank);
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState<string | null>(null);
+  const dirty = useRef(false);
+  // Versão que está no formulário; é ela que o banco compara para acusar edição simultânea.
+  const version = useRef<string | null>(null);
 
   useEffect(() => {
     const a = act.data;
-    if (!a) return;
+    if (!a || dirty.current) return;
+    version.current = a.updated_at;
     setF({
       week_id: a.week_id, position: String(a.position), title: a.title, slug: a.slug, description: a.description, objectives: a.objectives,
       recommended_development_stage: a.recommended_development_stage, duration_minutes: String(a.duration_minutes ?? ""),
@@ -74,7 +83,8 @@ function Page() {
     });
   }, [act.data]);
 
-  const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
+  const edit = (patch: Partial<F>) => { dirty.current = true; setF({ ...f, ...patch }); };
+  const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => edit({ [k]: e.target.value });
 
   async function save(confirmed = false) {
     if (!f.title.trim() || !f.week_id) { toast.error("Informe título e semana."); return; }
@@ -86,25 +96,28 @@ function Page() {
       simplified_variant: f.simplified_variant, extra_challenge: f.extra_challenge, safety_notes: f.safety_notes, status: f.status, sort_order: Number(f.position),
     };
     if (row.status === "published" && !canPublishActivity(row)) { toast.error("Para publicar, preencha descrição, objetivo, materiais e passo a passo."); return; }
+    setBusy(true);
     // Changing to "published" without cover or video only asks for confirmation; it is never blocked.
     if (row.status === "published" && act.data?.status !== "published" && !confirmed) {
       const media = isNew ? { data: [], error: null } : await supabase.from("activity_media").select("is_cover, media_type").eq("activity_id", id);
-      if (media.error) { toast.error("Não foi possível conferir capa e vídeo. Tente novamente."); return; }
+      if (media.error) { setBusy(false); toast.error("Não foi possível conferir capa e vídeo. Tente novamente."); return; }
       const warning = publishWarning(media.data);
-      if (warning) { setConfirm(warning); return; }
+      if (warning) { setBusy(false); setConfirm(warning); return; }
     }
-    setBusy(true);
     const { error, data: aid } = await supabase.rpc("admin_save_activity", {
       p_id: isNew ? null : id,
       p_data: row,
       p_skill_ids: f.skills,
-      p_expected_updated_at: isNew ? null : act.data?.updated_at ?? null,
+      p_expected_updated_at: version.current,
     } as never);
-    setBusy(false);
-    if (error || !aid) { toast.error(saveErrorMessage(error?.message, error?.code)); return; }
+    if (error || !aid) { setBusy(false); toast.error(saveErrorMessage(error?.message, error?.code)); return; }
     toast.success("Atividade salva");
+    // Os campos seguem travados até a releitura, para ela não apagar uma edição seguinte.
+    dirty.current = false;
     await qc.invalidateQueries();
+    setBusy(false);
     if (isNew) navigate({ to: "/admin/atividades/$id", params: { id: aid as string } });
+    else if (qc.getQueryState(["admin-activity", id])?.status === "error") toast.error("A atividade foi salva, mas a tela não atualizou. Recarregue a página antes de continuar.");
   }
 
   if (!isNew && act.isPending) return <Loading />;
@@ -128,11 +141,11 @@ function Page() {
   return (
     <div className="space-y-5">
       <Link to="/admin/atividades" className="inline-flex items-center gap-1 text-sm font-bold text-primary"><ArrowLeft className="h-4 w-4" /> Atividades</Link>
-      <div className="grid gap-5 rounded-3xl border bg-card p-5 md:grid-cols-2">
+      <fieldset disabled={busy} className="grid min-w-0 gap-5 rounded-3xl border bg-card p-5 md:grid-cols-2">
         <div className="space-y-1.5 md:col-span-2"><Label htmlFor="title">Nome</Label><Input id="title" value={f.title} onChange={set("title")} /></div>
         <div className="space-y-1.5">
           <Label>Semana</Label>
-          <Select value={f.week_id} onValueChange={(v) => setF({ ...f, week_id: v })}>
+          <Select value={f.week_id} onValueChange={(v) => edit({ week_id: v })}>
             <SelectTrigger><SelectValue placeholder="Escolha" /></SelectTrigger>
             <SelectContent>{(weeks.data ?? []).map((w) => <SelectItem key={w.id} value={w.id}>Nível {w.levels?.number} · Semana {w.week_number}</SelectItem>)}</SelectContent>
           </Select>
@@ -159,16 +172,16 @@ function Page() {
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
             {(skills.data ?? []).map((s) => (
               <label key={s.id} className="flex items-center gap-2 text-sm">
-                <Checkbox checked={f.skills.includes(s.id)} onCheckedChange={(c) => setF({ ...f, skills: c ? [...f.skills, s.id] : f.skills.filter((x) => x !== s.id) })} />
+                <Checkbox checked={f.skills.includes(s.id)} onCheckedChange={(c) => edit({ skills: c ? [...f.skills, s.id] : f.skills.filter((x) => x !== s.id) })} />
                 {s.name}
               </label>
             ))}
           </div>
         </fieldset>
-      </div>
+      </fieldset>
       {!isNew && <AdminMedia activityId={id} steps={act.data?.instructions ?? []} />}
       <div className="sticky bottom-20 flex flex-wrap items-center gap-3 rounded-3xl border bg-card p-4 shadow-soft md:bottom-4">
-        <Select value={f.status} onValueChange={(v) => setF({ ...f, status: v as ContentStatus })}>
+        <Select value={f.status} disabled={busy} onValueChange={(v) => edit({ status: v as ContentStatus })}>
           <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>
           <SelectContent>{Object.entries(STATUS_LABEL).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
         </Select>

@@ -84,7 +84,8 @@ function Page() {
       if (editing === "new") select(c.id);
       setEditing(null);
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Erro ao salvar"),
+    // P0001: aviso escrito por nós no banco (limite de perfis do plano). Outros erros do banco são técnicos.
+    onError: (e: Error & { code?: string }) => toast.error(e.code === "P0001" || e instanceof Error ? e.message : "Erro ao salvar"),
   });
 
   const remove = useMutation({
@@ -96,6 +97,7 @@ function Page() {
       toast.success("Perfil e registros excluídos.");
       qc.invalidateQueries({ queryKey: ["children"] });
     },
+    onError: () => toast.error("Não foi possível excluir o perfil. Tente novamente."),
   });
 
   if (isLoading) return <Loading />;
