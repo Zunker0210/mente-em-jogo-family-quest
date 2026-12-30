@@ -30,6 +30,9 @@ jobs:
       - name: Testes
         run: bun run test
 
+      - name: Tipos
+        run: bunx tsc --noEmit
+
       - name: Lint
         run: bun run lint
 

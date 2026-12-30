@@ -3,7 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { Loading } from "@/components/states";
+import { retryFailed } from "@/lib/content";
+import { ErrorBox, Loading } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -32,6 +33,8 @@ function Page() {
       return data.sort((a, b) => a.weeks.week_number - b.weeks.week_number || a.position - b.position);
     },
   });
+  const retry = retryFailed(q);
+  if (retry) return <ErrorBox message="Não foi possível carregar as atividades." onRetry={retry} />;
   if (q.isLoading) return <Loading />;
   const list = (q.data ?? []).filter((a) => (status === "todos" || (status === INCOMPLETE ? isPublishedIncomplete(a.status, a.activity_media) : a.status === status)) && a.title.toLowerCase().includes(text.toLowerCase()));
   return (

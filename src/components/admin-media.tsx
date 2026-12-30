@@ -91,7 +91,12 @@ export function AdminMedia({ activityId, steps }: { activityId: string; steps: s
     if (!window.confirm("Remover esta mídia?")) return;
     const { error } = await supabase.from("activity_media").delete().eq("id", m.id);
     if (error) { toast.error(error.message); return; }
-    if (m.storage_path) await supabase.storage.from(MEDIA_BUCKET).remove([m.storage_path]);
+    if (m.storage_path) {
+      const file = await supabase.storage.from(MEDIA_BUCKET).remove([m.storage_path]);
+      // Sem permissão ou sem o arquivo, o armazenamento responde sem erro e com a lista vazia.
+      if (file.error || !file.data.length)
+        toast.warning("A imagem saiu da atividade, mas o arquivo pode ter ficado no armazenamento.", { description: `Arquivo: ${m.storage_path}`, duration: 15000 });
+    }
     refresh();
   }
 

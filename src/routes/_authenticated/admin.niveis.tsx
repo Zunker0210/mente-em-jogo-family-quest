@@ -3,8 +3,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { levelsQuery } from "@/lib/content";
-import { Loading } from "@/components/states";
+import { levelsQuery, retryFailed } from "@/lib/content";
+import { ErrorBox, Loading } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,6 +29,8 @@ function Page() {
   const q = useQuery(levelsQuery);
   const qc = useQueryClient();
   const [edits, setEdits] = useState<Record<string, Record<string, string>>>({});
+  const retry = retryFailed(q);
+  if (retry) return <ErrorBox message="Não foi possível carregar os níveis e semanas." onRetry={retry} />;
   if (q.isLoading) return <Loading />;
 
   const val = (id: string, k: string, fallback: string) => edits[id]?.[k] ?? fallback;

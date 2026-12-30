@@ -2,15 +2,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-const db = vi.hoisted(() => ({ media: vi.fn(), sign: vi.fn(), rpc: vi.fn() }));
+const db = vi.hoisted(() => ({ media: vi.fn(), sign: vi.fn(), rpc: vi.fn(), deleteRow: vi.fn(), deleteFile: vi.fn() }));
+const toast = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn(), warning: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
-    from: () => ({ select: () => ({ eq: () => ({ order: db.media }) }) }),
-    storage: { from: () => ({ createSignedUrls: db.sign }) },
+    from: () => ({ select: () => ({ eq: () => ({ order: db.media }) }), delete: () => ({ eq: db.deleteRow }) }),
+    storage: { from: () => ({ createSignedUrls: db.sign, remove: db.deleteFile }) },
     rpc: db.rpc,
   },
 }));
-vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+vi.mock("sonner", () => ({ toast }));
 vi.mock("@/lib/media.functions", () => ({ uploadActivityImage: vi.fn() }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock("@tanstack/react-router", () => ({ Link: () => null }));
@@ -61,5 +62,46 @@ describe("mídias no admin quando o link temporário falha", () => {
     expect(screen.queryByRole("button", { name: "Adicionar imagem" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
     expect(await screen.findByAltText("Foto m1")).toBeVisible();
+  });
+});
+
+describe("remover imagem no admin", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    db.media.mockResolvedValue({ data: [image("m1", 1)], error: null });
+    db.sign.mockResolvedValue({ data: [{ path: "a1/m1.png", signedUrl: "https://x.test/m1" }], error: null });
+    db.deleteRow.mockResolvedValue({ error: null });
+    db.deleteFile.mockResolvedValue({ data: [{ name: "a1/m1.png" }], error: null });
+  });
+  const removeImage = async () => {
+    show();
+    await screen.findByAltText("Foto m1");
+    db.media.mockResolvedValue({ data: [], error: null });
+    fireEvent.click(screen.getByRole("button", { name: /Remover/ }));
+  };
+
+  it.each([
+    ["o armazenamento responde com erro", { data: null, error: { message: "Failed to fetch" } }],
+    ["o armazenamento não apaga nada, sem acusar erro", { data: [], error: null }],
+  ])("avisa quando %s, e a mídia sai da lista", async (_caso, answer) => {
+    db.deleteFile.mockResolvedValue(answer);
+    await removeImage();
+    await waitFor(() => expect(toast.warning).toHaveBeenCalledWith(expect.stringContaining("arquivo"), expect.objectContaining({ description: expect.stringContaining("a1/m1.png") })));
+    await waitFor(() => expect(screen.queryByAltText("Foto m1")).toBeNull());
+  });
+
+  it("não avisa quando o arquivo foi excluído", async () => {
+    await removeImage();
+    await waitFor(() => expect(screen.queryByAltText("Foto m1")).toBeNull());
+    expect(db.deleteFile).toHaveBeenCalledWith(["a1/m1.png"]);
+    expect(toast.warning).not.toHaveBeenCalled();
+  });
+
+  it("não apaga o arquivo se o registro não saiu", async () => {
+    db.deleteRow.mockResolvedValue({ error: { message: "sem permissão" } });
+    await removeImage();
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("sem permissão"));
+    expect(db.deleteFile).not.toHaveBeenCalled();
   });
 });
