@@ -90,10 +90,22 @@ describe("falha ao ler a conta", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("configurações não deixa salvar o nome sem a conta carregada", async () => {
-    db.user_roles.mockResolvedValue(failure);
+  it("configurações não deixa salvar o nome enquanto a conta carrega", async () => {
+    db.user_roles.mockReturnValue(new Promise(() => {}));
     await open(Configuracoes);
     expect(await screen.findByRole("button", { name: "Salvar" })).toBeDisabled();
+  });
+
+  it("configurações avisa que a conta não carregou, e tentar novamente recupera", async () => {
+    db.subscriptions.mockResolvedValueOnce(failure);
+    await open(Configuracoes);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível carregar seus dados.");
+    expect(screen.queryByLabelText("Nome")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Alterar senha" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
+    expect(await screen.findByText("E-mail: a@teste.test")).toBeVisible();
+    expect(screen.getByLabelText("Nome")).toHaveValue("Ana");
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("cadastro de criança só abre com a conta carregada", async () => {

@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/lib/account";
 import { deleteMyAccount } from "@/lib/account.functions";
+import { retryFailed } from "@/lib/content";
+import { ErrorBox } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,7 +19,9 @@ export const Route = createFileRoute("/_authenticated/configuracoes")({
 });
 
 function Page() {
-  const { data } = useAccount();
+  const account = useAccount();
+  const { data } = account;
+  const retry = retryFailed(account);
   const qc = useQueryClient();
   const navigate = useNavigate();
   const del = useServerFn(deleteMyAccount);
@@ -57,9 +61,13 @@ function Page() {
       <h1 className="text-3xl font-extrabold">Configurações</h1>
       <section className="space-y-3 rounded-3xl border bg-card p-5">
         <h2 className="text-xl font-bold">Seus dados</h2>
-        <p className="text-sm text-muted-foreground">E-mail: {data?.user.email}</p>
-        <div className="space-y-1.5"><Label htmlFor="n">Nome</Label><Input id="n" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} /></div>
-        <Button className="rounded-full" onClick={saveName} disabled={!data}>Salvar</Button>
+        {retry ? <ErrorBox message="Não foi possível carregar seus dados." onRetry={retry} /> : (
+          <>
+            <p className="text-sm text-muted-foreground">E-mail: {data?.user.email}</p>
+            <div className="space-y-1.5"><Label htmlFor="n">Nome</Label><Input id="n" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} /></div>
+            <Button className="rounded-full" onClick={saveName} disabled={!data}>Salvar</Button>
+          </>
+        )}
       </section>
       <section className="space-y-3 rounded-3xl border bg-card p-5">
         <h2 className="text-xl font-bold">Alterar senha</h2>

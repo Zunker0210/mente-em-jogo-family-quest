@@ -19,12 +19,15 @@ const as = (id: string) => ({ user: { id } });
 const emit = (event: string, session: unknown) => act(async () => { auth.emit(event, session); await new Promise((r) => setTimeout(r, 20)); });
 
 // Componente raiz real do app, com uma página que mostra um dado da família.
-async function open() {
-  const queryClient = new QueryClient();
+function app(queryClient: QueryClient) {
   const root = createRootRoute({ component: RootRoute.options.component! });
   const home = createRoute({ getParentRoute: () => root, path: "/", component: Home });
-  const router = createRouter({ routeTree: root.addChildren([home]), context: { queryClient } as never, history: createMemoryHistory({ initialEntries: ["/"] }) });
-  render(<RouterProvider router={router as never} />);
+  return createRouter({ routeTree: root.addChildren([home]), context: { queryClient } as never, history: createMemoryHistory({ initialEntries: ["/"] }) });
+}
+
+async function open() {
+  const queryClient = new QueryClient();
+  render(<RouterProvider router={app(queryClient) as never} />);
   await screen.findByText("Brincando com Lia");
   // Dado de uma tela já visitada, guardado sem ninguém usando agora.
   queryClient.setQueryData(["sessions", "c1"], ["anotação da Lia"]);
@@ -59,5 +62,15 @@ describe("dados em memória na troca de conta", () => {
     await emit("SIGNED_IN", as("a"));
     expect(screen.getByText("Brincando com Lia")).toBeVisible();
     expect(qc.getQueryData(["sessions", "c1"])).toEqual(["anotação da Lia"]);
+  });
+
+  it("login vencido, sem ninguém ter entrado, não interrompe a leitura da página", async () => {
+    let release: (v: string) => void = () => {};
+    fetchName.mockReturnValue(new Promise((r) => { release = r; }));
+    render(<RouterProvider router={app(new QueryClient()) as never} />);
+    expect(await screen.findByText("Carregando")).toBeVisible();
+    await emit("SIGNED_OUT", null);
+    await act(async () => { release("Lia"); await new Promise((r) => setTimeout(r, 20)); });
+    expect(screen.getByText("Brincando com Lia")).toBeVisible();
   });
 });

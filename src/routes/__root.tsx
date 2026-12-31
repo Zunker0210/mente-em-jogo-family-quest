@@ -116,7 +116,9 @@ function RootComponent() {
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       // Os dados em memória são da conta anterior: nunca mostrá-los a outra pessoa. SIGNED_IN também
       // chega quando a mesma pessoa volta para a aba; nesse caso eles ficam, para não perder rascunhos.
-      if (event === "SIGNED_OUT") queryClient.clear();
+      // Login vencido ao abrir o site também chega como SIGNED_OUT, mas sem conta anterior: limpar aí
+      // cancelaria as leituras em andamento e a página ficaria em "Carregando…".
+      if (event === "SIGNED_OUT" && userId) queryClient.clear();
       if (session) {
         if (userId && session.user.id !== userId) void queryClient.resetQueries();
         userId = session.user.id;
