@@ -99,6 +99,13 @@
       "when": 1798455731795,
       "tag": "0013_termos_completos_e_limite_de_perfis",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798678197265,
+      "tag": "0014_contador_premium_e_nomes_no_historico",
+      "breakpoints": true
     }
   ]
 }

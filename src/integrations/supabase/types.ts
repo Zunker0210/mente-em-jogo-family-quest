@@ -781,6 +781,13 @@ export type Database = {
         }[]
       }
       max_children_for: { Args: { _user_id: string }; Returns: number }
+      my_session_activity_titles: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          activity_id: string
+          title: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "responsavel"
