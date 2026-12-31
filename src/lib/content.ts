@@ -69,6 +69,18 @@ export const sessionsQuery = (childId: string | undefined) =>
     },
   });
 
+/** Nomes das brincadeiras já registradas pela família, inclusive as que o banco hoje esconde (fora do plano ou despublicadas). */
+export const sessionTitlesQuery = (childId: string | undefined, enabled: boolean) =>
+  queryOptions({
+    queryKey: ["sessions", childId, "titles"],
+    enabled: enabled && !!childId,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("my_session_activity_titles");
+      if (error) throw error;
+      return new Map((data ?? []).map((t) => [t.activity_id, t.title]));
+    },
+  });
+
 export const favoritesQuery = (childId: string | undefined) =>
   queryOptions({
     queryKey: ["favorites", childId],

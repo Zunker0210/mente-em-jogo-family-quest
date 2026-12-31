@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { sessionsQuery, favoritesQuery, retryFailed } from "@/lib/content";
+import { sessionsQuery, sessionTitlesQuery, favoritesQuery, retryFailed } from "@/lib/content";
 import { useSelectedChild } from "@/lib/children";
 import { COMPLETION_LABEL, INTEREST_LABEL } from "@/lib/rules";
 import { ErrorBox, Loading, Empty, NeedChild } from "@/components/states";
@@ -23,6 +23,8 @@ function Page() {
   const { child, isLoading, query: kids } = useSelectedChild();
   const sessions = useQuery(sessionsQuery(child?.id));
   const favs = useQuery(favoritesQuery(child?.id));
+  // Só busca os nomes à parte quando há registro de brincadeira bloqueada; se falhar, fica o texto genérico.
+  const titles = useQuery(sessionTitlesQuery(child?.id, !!sessions.data?.some((s) => !s.activities)));
   const retry = retryFailed(kids, sessions);
   if (retry) return <ErrorBox message="Não foi possível carregar a evolução." onRetry={retry} />;
   if (isLoading || sessions.isLoading) return <Loading />;
@@ -74,7 +76,9 @@ function Page() {
                 {/* O banco esconde a atividade fora do plano ou despublicada; o registro da família continua. */}
                 {s.activities
                   ? <Link to="/atividades/$slug" params={{ slug: s.activities.slug }} className="font-bold text-primary">{s.activities.title}</Link>
-                  : <span className="font-bold text-muted-foreground">Brincadeira indisponível no momento</span>}
+                  : titles.data?.has(s.activity_id)
+                    ? <span className="flex flex-wrap items-baseline gap-x-2"><span className="font-bold">{titles.data.get(s.activity_id)}</span><span className="text-sm text-muted-foreground">Indisponível no momento</span></span>
+                    : <span className="font-bold text-muted-foreground">Brincadeira indisponível no momento</span>}
                 <span className="text-sm text-muted-foreground">{new Date(s.completed_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</span>
               </div>
               <p className="text-sm">{COMPLETION_LABEL[s.completion_status]}{s.interest_observation && ` · ${INTEREST_LABEL[s.interest_observation as keyof typeof INTEREST_LABEL]}`}</p>

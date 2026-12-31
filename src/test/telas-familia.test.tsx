@@ -170,6 +170,27 @@ describe("falha de leitura nas telas da família", () => {
     expect(screen.getAllByRole("link", { hidden: true }).length).toBe(1);
   });
 
+  it("evolução: brincadeira bloqueada mostra o nome, sem link", async () => {
+    const [done] = db.rows["activity_sessions"] as object[];
+    db.rows["activity_sessions"] = [{ ...done, activity_id: "a2", activities: null }];
+    db.rows["my_session_activity_titles"] = [{ activity_id: "a1", title: "Caça às cores" }, { activity_id: "a2", title: "Torre de copos" }];
+    await open(Evolucao);
+    expect((await screen.findByText("Torre de copos")).closest("a")).toBeNull();
+    expect(screen.getByText("Indisponível no momento")).toBeVisible();
+    expect(screen.queryByText("Caça às cores")).toBeNull();
+    expect(screen.queryByText("Brincadeira indisponível no momento")).toBeNull();
+  });
+
+  it("evolução: se o nome não carregar, o histórico continua visível", async () => {
+    const [done] = db.rows["activity_sessions"] as object[];
+    db.rows["activity_sessions"] = [{ ...done, activities: null }];
+    db.failing.add("my_session_activity_titles");
+    await open(Evolucao);
+    expect(await screen.findByText("Brincadeira indisponível no momento")).toBeVisible();
+    expect(screen.getByText("Adorou")).toBeVisible();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it.each([["ficha", Ficha], ["brincar", Brincar]])("%s: imagem sem link temporário fica oculta, sem ícone quebrado", async (_tela, route) => {
     const image = { media_type: "image", caption: "", video_provider: null, video_id: null };
     db.rows["activity_media"] = [
